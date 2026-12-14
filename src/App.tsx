@@ -1,17 +1,7 @@
-import {
-  motion,
-  useScroll,
-  useTransform,
-  type MotionStyle,
-} from "framer-motion";
-import { ArrowUpRight, ExternalLink, Mail, Play } from "lucide-react";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight, Pause, Play, X, Images } from "lucide-react";
+import { episodes, inuPath } from "./episodes";
+import { Header, FooterSection, external } from "./Site";
 
 import bottomLazy16 from "./assets/bottom-lazy-16.webp";
 import bottomLazy26 from "./assets/bottom-lazy-26.webp";
@@ -26,17 +16,11 @@ import clientSiheungIndustryLogo from "./assets/client-siheung-industry-promotio
 import clientUnarokLogo from "./assets/client-unarok-logo.png";
 import clientUrheyLogo from "./assets/client-urhey-logo.png";
 import clientXtronLogo from "./assets/client-xtron-logo.png";
-import heroCamera from "./assets/hero-camera-transparent.webp";
 import thumbnail5 from "./assets/thumbnail-5.jpeg";
 import thumbnail6 from "./assets/thumbnail-6.jpeg";
 import thumbnail7Cropped from "./assets/thumbnail-7-cropped.jpeg";
 import thumbnail8Cropped from "./assets/thumbnail-8-cropped.jpeg";
 import thumbnail9 from "./assets/thumbnail-9.jpeg";
-
-const contactHref = "mailto:info@930studio.co.kr";
-const studioUrl = "https://930studio.co.kr";
-const youtubeUrl = "https://www.youtube.com/@930Studio";
-const aiVideoPath = "/ai-video/";
 
 type Still = {
   src: string;
@@ -65,7 +49,6 @@ const shots = {
   channel: still("/media/work/channel-sub.jpg", "카페에서 카메라를 보며 전시 이야기를 나누는 출연자", 1280, 576),
   bed: still("/media/ai/coway-berex-spec.jpg", "구름 위 모션베드에 누운 모델을 그린 BEREX 개인 작업"),
   pool: still("/media/ai/g-shortform-ep01.jpg", "수영장에서 튜브를 잡은 AI 다람쥐 캐릭터", 720, 1280),
-  dinner: still("/media/ai/g-daily-ep02.jpg", "퇴근 후 회식 장소에 도착한 일러스트 캐릭터", 720, 1280),
 };
 
 type ClientLogo = {
@@ -73,9 +56,6 @@ type ClientLogo = {
   src: string;
   theme?: "light" | "dark";
 };
-
-const topMarqueeImages = [shots.city, shots.interview, shots.coast, shots.salt, shots.dog];
-const bottomMarqueeImages = [shots.razor, shots.shave, shots.gel, shots.urhey];
 
 const clientLogoRows: ClientLogo[][] = [
   [
@@ -93,740 +73,226 @@ const clientLogoRows: ClientLogo[][] = [
   ],
 ];
 
-const aboutBadges = [
+const categories = ["전체", "숏드라마", "AI 영상", "브랜드 필름", "공공기관"] as const;
+type Category = typeof categories[number];
+type Project = {
+  title: string; tags: Category[]; summary: string;
+  cover: Still[]; url?: string; action?: string;
+  gallery?: Still[];
+};
+
+const projects: Project[] = [
   {
-    label: "KOBACO",
-    detail: "origin",
-    color: "#FFD400",
-    className:
-      "top-[8%] left-[4%] sm:left-[6%] md:left-[8%]",
-    fade: { delay: 0.1, x: -80 },
+    title: "아이누 브랜드 숏드라마", tags: ["숏드라마"],
+    summary: "반려동물의 식사 고민을 다룬 로맨스, 공포, 코미디",
+    cover: [still(episodes[2].image, episodes[2].alt, 1120, 630)],
+    url: inuPath, action: "5부작 보기",
   },
   {
-    label: "SUWON",
-    detail: "local",
-    color: "#58C9F5",
-    className:
-      "bottom-[10%] left-[5%] sm:left-[8%] md:left-[12%]",
-    fade: { delay: 0.25, x: -80 },
+    title: "공공기관 AI 캐릭터 시리즈", tags: ["AI 영상", "공공기관"],
+    summary: "다람쥐의 여행과 직장인의 하루를 각 10편씩 담은 숏폼",
+    cover: [shots.pool, still("/media/ai/g-daily-ep10.jpg", "밤에 강변을 달리는 캐릭터", 720, 1280),
+      still("/media/ai/g-shortform-ep04.jpg", "곤돌라를 탄 다람쥐", 720, 1280)],
+    url: "/ai-video/#works", action: "20편 중 6편 보기",
   },
   {
-    label: "Cinematography",
-    detail: "visual",
-    color: "#F25F3A",
-    className:
-      "top-[8%] right-[4%] sm:right-[6%] md:right-[8%]",
-    fade: { delay: 0.15, x: 80 },
+    title: "텐트서울  ·  SALT SAVE US", tags: ["브랜드 필름"],
+    summary: "한자리에 놓인 액막이 소금단지를 중심으로 달라지는 하루의 풍경",
+    cover: [shots.party], gallery: [shots.party, shots.salt],
+    url: "https://www.youtube.com/watch?v=Pa-B1nnyLiw", action: "YouTube에서 보기",
   },
   {
-    label: "DIRECT",
-    detail: "producer",
-    color: "#D7E2EA",
-    className:
-      "bottom-[10%] right-[5%] sm:right-[8%] md:right-[12%]",
-    fade: { delay: 0.3, x: 80 },
+    title: "레이지 소사이어티", tags: ["브랜드 필름"],
+    summary: "면도날이 닿는 순간부터 손끝으로 피부를 확인하기까지",
+    cover: [shots.razor], gallery: [shots.razor, shots.shave, shots.gel],
+  },
+  {
+    title: "검단구청과 검단구보건소", tags: ["공공기관"],
+    summary: "리포터와 함께 둘러보는 구청과 보건소",
+    cover: [shots.office], gallery: [shots.office, shots.health],
+  },
+  {
+    title: "코웨이 BEREX 모션베드", tags: ["AI 영상"],
+    summary: "구름 위 침대를 상상한 30초 AI 광고 · 개인 작업",
+    cover: [shots.bed], url: "/ai-video/#coway-berex-spec", action: "개인 작업 보기",
+  },
+  {
+    title: "아이누 브랜드 필름", tags: ["브랜드 필름"],
+    summary: "반려동물과 나에게 다르게 흐르는 시간",
+    cover: [shots.dog], url: "https://www.youtube.com/watch?v=IMszBZYmHzA", action: "YouTube에서 보기",
+  },
+  {
+    title: "화성특례시 홍보영상", tags: ["공공기관"],
+    summary: "헤드폰을 쓴 주인공의 시선으로 만나는 화성특례시",
+    cover: [shots.city],
   },
 ];
+
+function Hero() {
+  const reel = useRef<HTMLVideoElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const video = reel.current!;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const preference = () => {
+      if (motion.matches) video.pause();
+      else void video.play().catch(() => {});
+    };
+    preference();
+    motion.addEventListener("change", preference);
+    return () => motion.removeEventListener("change", preference);
+  }, []);
+
+  return (
+    <section className="hero">
+      <video className="reel" aria-hidden="true" ref={reel} poster="/media/inu/cover.jpg"
+        src="/media/inu/reel.mp4" preload="none" muted loop playsInline
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setError(true)}
+        onTimeUpdate={({ currentTarget: v }) => {
+          if (progress.current && v.duration) progress.current.style.transform = 'scaleX(' + v.currentTime / v.duration + ')';
+        }} />
+      <Header home />
+      <div className="hero-copy wrap">
+        <p className="eyebrow">930studio &nbsp; / &nbsp; Video Production</p>
+        <h1>다음 화가 <br />궁금한 광고<span>.</span></h1>
+        <p className="lead">브랜드 숏드라마와 AI 캐릭터 시리즈를 만드는<br className="phone-break" /> 영상 제작사, 930스튜디오</p>
+        <a className="primary" href={inuPath}><Play size={16} fill="currentColor" />아이누 5부작 보기</a>
+      </div>
+      <div className="hero-base wrap">
+        <a href="#projects"><ArrowDown strokeWidth={1.7} size={18} /> Work</a>
+        <div className="reel-info">
+          <span>아이누 &nbsp; / &nbsp; 브랜드 숏드라마</span>
+          {!error && <>
+            <span className="track" aria-hidden="true"><span ref={progress} /></span>
+            <button className="circle" aria-label={playing ? "배경 영상 일시 정지" : "배경 영상 재생"} onClick={() => {
+              const v = reel.current!;
+              if (v.paused) void v.play().catch(() => setError(true));
+              else v.pause();
+            }}>{playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}</button>
+          </>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Gallery({ project, close }: { project: Project; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState(0);
+  const slides = project.gallery ?? project.cover;
+  const move = (delta: number) => setIndex(i => (i + delta + slides.length) % slides.length);
+  useEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  return (
+    <dialog className="gallery" ref={dialog} aria-labelledby="gallery-name"
+      onCancel={close} onClick={e => { if (e.target === dialog.current) close(); }}
+      onKeyDown={e => {
+        if (e.key === "ArrowLeft") move(-1);
+        if (e.key === "ArrowRight") move(1);
+      }}>
+      <div>
+        <div className="gallery-head">
+          <h2 id="gallery-name">{project.title}</h2>
+          <button className="circle" onClick={close} aria-label="닫기"><X size={20} /></button>
+        </div>
+        <img {...slides[index]} />
+        <div className="gallery-info">
+          <p aria-live="polite">{slides[index].alt}</p>
+          {slides.length > 1 && <div>
+            <button aria-label="이전 사진" className="circle" onClick={() => move(-1)}><ChevronLeft /></button>
+            <span>{index + 1} / {slides.length}</span>
+            <button aria-label="다음 사진" className="circle" onClick={() => move(1)}><ChevronRight /></button>
+          </div>}
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function Work() {
+  const [category, setCategory] = useState<Category>("전체");
+  const [current, setCurrent] = useState<Project>();
+  const filtered = projects.filter(p => category === "전체" || p.tags.includes(category));
+  return (
+    <section className="work wrap" id="projects" aria-labelledby="works-heading">
+      <div className="work-head" id="work">
+        <h2 className="display" id="works-heading">Work<sup aria-live="polite">{String(filtered.length).padStart(2,"0")}</sup></h2>
+        <div role="group" aria-label="작업 종류" className="filters">
+          {categories.map(c => (
+            <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
+          ))}
+        </div>
+      </div>
+      <div className="project-grid">
+        {filtered.map(project => {
+          const label = project.action ?? "스틸컷 보기";
+          const card = <>
+            <div className="cover">
+              {project.cover.map(s => <img key={s.src} {...s} loading="lazy" />)}
+              <span className="action">{project.url ? <Play size={12} fill="currentColor" /> : <Images size={15} />}{label}</span>
+            </div>
+            <div className="project-caption">
+              <div>
+                <h3>{project.title}</h3>
+                <p className="dim">{project.summary}</p>
+              </div>
+              <ArrowUpRight strokeWidth={1.6} />
+            </div>
+          </>;
+          return <article key={project.title}>
+            {project.url
+              ? <a href={project.url} {...(project.url.startsWith("https:") ? external : {})}>{card}</a>
+              : <button type="button" aria-haspopup="dialog" onClick={() => setCurrent(project)}>{card}</button>}
+            {project.url && project.gallery &&
+              <button className="extra-gallery circle" aria-label={project.title + " 스틸컷 보기"}
+                aria-haspopup="dialog" onClick={() => setCurrent(project)}><Images size={18} /></button>}
+          </article>;
+        })}
+      </div>
+      {current && <Gallery project={current} close={() => setCurrent(undefined)} />}
+    </section>
+  );
+}
 
 const services = [
-  {
-    number: "01",
-    name: "Public Video",
-    description:
-      "기관의 목적과 핵심 메시지를 분석해 지자체와 공공기관에 맞는 영상 방향을 기획하고 촬영부터 편집까지 직접 수행합니다.",
-  },
-  {
-    number: "02",
-    name: "Branded Film",
-    description:
-      "브랜드가 말해야 할 가치와 고객이 반응할 매력 포인트를 찾아 스토리 중심의 브랜드 필름과 숏폼 콘텐츠로 제작합니다.",
-  },
-  {
-    number: "03",
-    name: "YouTube Operation",
-    description:
-      "채널 기획, 섭외, 촬영, 편집, 업로드 관리와 성과 리포팅까지 유튜브 운영에 필요한 제작 흐름을 함께 설계합니다.",
-  },
-  {
-    number: "04",
-    name: "Studio Production",
-    description:
-      "Sony FX6, FX3, 조명, 드론, 짐벌 등 현장형 제작 인프라를 바탕으로 프로젝트에 맞는 촬영 솔루션을 제공합니다.",
-  },
-  {
-    number: "05",
-    name: "Direct Communication",
-    description:
-      "실제 촬영과 편집을 맡는 제작자가 담당자로 직접 소통해 빠른 대응, 유연한 맞춤 기획, 신속한 납품을 만듭니다.",
-  },
-  {
-    number: "06",
-    name: "AI Video",
-    description:
-      "Kling·Seedance로 만든 AI 영상에 실사 촬영과 합성을 더하고, ElevenLabs 보이스와 Magnific 업스케일로 마무리해 홍보·광고 영상을 제작합니다.",
-    href: aiVideoPath,
-    linkLabel: "AI 영상 작업 보기",
-  },
+  ["브랜드 숏드라마", "제품을 쓰는 사람의 고민에서 출발해 대본을 쓰고, 회차마다 다른 사건을 만듭니다."],
+  ["AI 캐릭터 시리즈", "캐릭터의 표정과 목소리를 정하고, 여러 편에 걸쳐 같은 주인공의 이야기를 이어갑니다."],
+  ["브랜드 필름 · 공공기관 홍보영상", "제품을 사용하는 순간이나 시민이 서비스를 만나는 현장을 직접 촬영합니다."],
+  ["유튜브 채널 운영", "정기 코너 기획부터 출연자 섭외, 촬영과 편집, 업로드와 성과 분석까지 맡습니다."],
 ];
 
-const projects: {
-  number: string;
-  name: string;
-  category: string;
-  images: [Still, Still, Still];
-  href?: string;
-  mixed?: boolean; // 가로 스틸 1장(images[0]) + 세로 스틸들을 같은 높이로 나란히
-}[] = [
-  {
-    number: "01",
-    name: "Public Communication",
-    category: "Government",
-    images: [shots.interview, shots.health, shots.office],
-  },
-  {
-    number: "02",
-    name: "Brand Focus Stories",
-    category: "Branded",
-    images: [shots.urhey, shots.salt, shots.party],
-  },
-  {
-    number: "03",
-    name: "Channel Momentum",
-    category: "YouTube",
-    images: [shots.dog, shots.city, shots.channel],
-  },
-  {
-    number: "04",
-    name: "AI Visual Stories",
-    category: "AI",
-    images: [shots.bed, shots.pool, shots.dinner],
-    href: aiVideoPath,
-    mixed: true,
-  },
-];
-
-type FadeInProps = {
-  as?: keyof JSX.IntrinsicElements;
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-  duration?: number;
-  x?: number;
-  y?: number;
-  style?: CSSProperties;
-  id?: string;
-};
-
-function FadeIn({
-  as = "div",
-  children,
-  className,
-  delay = 0,
-  duration = 0.7,
-  x = 0,
-  y = 30,
-  style,
-  id,
-}: FadeInProps) {
-  const MotionComponent = useMemo(
-    () => motion.create(as) as React.ElementType,
-    [as],
-  );
-
+function Studio() {
   return (
-    <MotionComponent
-      id={id}
-      className={`reveal ${className ?? ""}`}
-      style={style}
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "50px", amount: 0 }}
-      transition={{ duration, delay, ease: [0.25, 0.1, 0.25, 1] }}
-    >
-      {children}
-    </MotionComponent>
-  );
-}
-
-type MagnetProps = {
-  children: ReactNode;
-  padding?: number;
-  strength?: number;
-  activeTransition?: string;
-  inactiveTransition?: string;
-  className?: string;
-};
-
-function Magnet({
-  children,
-  padding = 150,
-  strength = 3,
-  activeTransition = "transform 0.3s ease-out",
-  inactiveTransition = "transform 0.6s ease-in-out",
-  className,
-}: MagnetProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const activeRef = useRef(false);
-
-  useEffect(() => {
-    let frame = 0;
-    const element = ref.current;
-
-    if (!element || window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
-      return undefined;
-    }
-
-    element.style.transition = inactiveTransition;
-
-    const handleMouseMove = (event: MouseEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = element.getBoundingClientRect();
-        const isActive =
-          event.clientX >= rect.left - padding &&
-          event.clientX <= rect.right + padding &&
-          event.clientY >= rect.top - padding &&
-          event.clientY <= rect.bottom + padding;
-
-        if (!isActive) {
-          if (activeRef.current) {
-            element.style.transition = inactiveTransition;
-            element.style.transform = "translate3d(0px, 0px, 0px)";
-            activeRef.current = false;
-          }
-          return;
-        }
-
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const x = (event.clientX - centerX) / strength;
-        const y = (event.clientY - centerY) / strength;
-
-        if (!activeRef.current) {
-          element.style.transition = activeTransition;
-          activeRef.current = true;
-        }
-
-        element.style.transform = `translate3d(${x}px, ${y}px, 0px)`;
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, [activeTransition, inactiveTransition, padding, strength]);
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        transform: "translate3d(0px, 0px, 0px)",
-        transition: inactiveTransition,
-        willChange: "transform",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-type ContactButtonProps = {
-  href: string;
-  icon: ReactNode;
-  label: string;
-  variant: "email" | "work";
-};
-
-function ContactButton({
-  href,
-  icon,
-  label,
-  variant,
-}: ContactButtonProps) {
-  const baseClass =
-    "group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 py-3.5 text-[0.72rem] font-semibold uppercase tracking-widest transition duration-200 sm:min-h-[56px] sm:px-10 sm:py-4 sm:text-sm md:min-h-[62px] md:px-12 md:py-[1.05rem] md:text-base";
-  const variantClass =
-    variant === "email"
-      ? "text-white outline outline-2 outline-offset-[-3px] outline-white hover:brightness-110"
-      : "border-2 border-[#FEE500] bg-[#FEE500] text-[#191919] shadow-[0_12px_34px_rgba(254,229,0,0.2)] hover:bg-[#ffe933]";
-  const content = (
-    <>
-      <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center sm:h-5 sm:w-5">
-        {icon}
-      </span>
-      <span className="whitespace-nowrap">{label}</span>
-      {variant === "email" ? (
-        <ArrowUpRight
-          aria-hidden="true"
-          className="hidden h-4 w-4 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block sm:h-5 sm:w-5"
-        />
-      ) : null}
-    </>
-  );
-
-  return (
-    <a
-      className={`${baseClass} ${variantClass}`}
-      href={href}
-      rel={href.startsWith("http") ? "noreferrer" : undefined}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      style={
-        variant === "email"
-          ? {
-              background:
-                "linear-gradient(123deg, #031B52 7%, #0057B8 38%, #F25F3A 72%, #FFD400 100%)",
-              boxShadow:
-                "0px 4px 4px rgba(0, 87, 184, 0.25), 4px 4px 12px rgba(255, 212, 0, 0.28) inset",
-            }
-          : undefined
-      }
-    >
-      {content}
-    </a>
-  );
-}
-
-function ContactButtons({ className = "", showWork = false }: { className?: string; showWork?: boolean }) {
-  return (
-    <div className={`flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3 ${className}`}>
-      <ContactButton
-        href={contactHref}
-        icon={<Mail className="h-4 w-4 sm:h-5 sm:w-5" />}
-        label="CONTACT E-mail"
-        variant="email"
-      />
-      {showWork && (
-        <ContactButton
-          href={aiVideoPath}
-          icon={<Play className="h-4 w-4 fill-current" />}
-          label="AI 영상 보기"
-          variant="work"
-        />
-      )}
-    </div>
-  );
-}
-
-function LiveProjectButton({ href = youtubeUrl }: { href?: string }) {
-  const external = href.startsWith("http");
-
-  return (
-    <a
-      href={href}
-      aria-label={external ? "930스튜디오 유튜브 채널에서 작업 보기" : "AI 영상 제작 사례 보기"}
-      rel={external ? "noreferrer" : undefined}
-      target={external ? "_blank" : undefined}
-      className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#D7E2EA] px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition duration-200 hover:bg-[#D7E2EA]/10 sm:px-10 sm:py-3.5 sm:text-base"
-    >
-      <span>{external ? "YouTube" : "AI 영상 7편 보기"}</span>
-      <ExternalLink
-        aria-hidden="true"
-        className="h-4 w-4 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-    </a>
-  );
-}
-
-function HeroSection() {
-  const navItems = [
-    { label: "About", href: "#about" },
-    { label: "Service", href: "#services" },
-    { label: "Work", href: "#projects" },
-    { label: "Contact", href: contactHref },
-  ];
-
-  return (
-    <section className="relative flex h-[100svh] min-h-[640px] flex-col overflow-visible bg-transparent">
-      <FadeIn
-        as="nav"
-        className="relative z-30 flex justify-between px-6 pt-6 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] md:px-10 md:pt-8 md:text-lg lg:text-[1.4rem]"
-        delay={0}
-        y={-20}
-      >
-        {navItems.map((item) => (
-          <a
-            className="transition-opacity duration-200 hover:opacity-70"
-            href={item.href}
-            key={item.label}
-          >
-            {item.label}
-          </a>
-        ))}
-      </FadeIn>
-
-      <div className="relative z-0 mt-6 w-full overflow-hidden sm:mt-4 md:-mt-5">
-        <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading w-full whitespace-nowrap text-center text-[15vw] font-black uppercase leading-none tracking-tight sm:text-[15.5vw]">
-            930Studio
-          </h1>
-        </FadeIn>
-      </div>
-
-      <div className="hero-camera isolate absolute left-1/2 top-1/2 z-10 w-[min(110vw,420px)] -translate-x-1/2 -translate-y-1/2 sm:top-[57%] sm:w-[min(78vw,70svh,820px)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[72%] w-[112%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,87,184,0.34)_0%,rgba(88,201,245,0.18)_32%,rgba(242,95,58,0.16)_54%,transparent_76%)] blur-3xl sm:h-[78%] sm:w-[118%]"
-        />
-        <FadeIn className="relative z-10" delay={0.6} y={30}>
-          <Magnet
-            activeTransition="transform 0.3s ease-out"
-            inactiveTransition="transform 0.6s ease-in-out"
-            padding={90}
-            strength={10}
-          >
-            <img
-              loading="eager"
-              alt="930스튜디오 영상 제작을 상징하는 시네마 카메라"
-              className="w-full select-none object-contain drop-shadow-[0_36px_95px_rgba(0,87,184,0.42)]"
-              draggable="false"
-              height={992}
-              src={heroCamera}
-              width={1586}
-            />
-          </Magnet>
-        </FadeIn>
-      </div>
-
-      <div className="relative z-20 mt-auto flex flex-col items-center justify-end gap-5 px-6 pb-7 text-center lg:flex-row lg:items-end lg:justify-between lg:gap-8 sm:pb-8 lg:text-left md:px-10 md:pb-10">
-        <FadeIn delay={0.35} y={20}>
-          <p className="max-w-[270px] break-keep text-[clamp(0.72rem,1.25vw,1.35rem)] font-normal uppercase leading-snug tracking-wide text-[#D7E2EA]/85 sm:max-w-[360px] md:max-w-[460px]">
-            필요한 메시지를 결과로 만듭니다.
-          </p>
-          <p className="mt-2 break-keep text-xs font-normal leading-relaxed text-[#D7E2EA] md:text-sm">
-            수원 영상 제작사 930스튜디오<br />
-            공공기관 홍보영상 · 브랜드 필름 · AI 영상
-          </p>
-        </FadeIn>
-        <FadeIn className="w-full max-w-[360px] sm:w-auto sm:max-w-none" delay={0.5} y={20}>
-          <ContactButtons showWork />
-        </FadeIn>
-      </div>
-    </section>
-  );
-}
-
-function MarqueeSection() {
-  return (
-    <section aria-label="제작 영상 스틸" className="relative overflow-x-clip pb-10 pt-24 sm:pt-32 md:pt-40">
-      {[topMarqueeImages, bottomMarqueeImages].map((images, row) => (
-        <div key={row} className="film-strip mb-2 last:mb-0 sm:mb-3" tabIndex={0}>
-          {[0, 1].map((copy) => (
-            <div key={copy} aria-hidden={copy === 1} className="film-loop flex shrink-0 gap-2 pr-2 sm:gap-3 sm:pr-3">
-              {images.map((image) => (
-                <img
-                  key={image.src}
-                  alt={copy === 0 ? image.alt : ""}
-                  className="h-auto w-[max(210px,25vw)] max-w-none flex-none rounded-xl bg-black object-cover sm:rounded-2xl"
-                  width={image.width}
-                  height={image.height}
-                  loading="lazy"
-                  decoding="async"
-                  src={image.src}
-                  style={{ aspectRatio: "16 / 9" }}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-      ))}
-    </section>
-  );
-}
-
-function AboutSection() {
-  return (
-    <section
-      id="about"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0C0C0C] px-5 py-20 sm:px-8 md:px-10"
-    >
-      {aboutBadges.map((badge) => (
-        <FadeIn
-          className={`pointer-events-none absolute z-0 ${badge.className}`}
-          delay={badge.fade.delay}
-          duration={0.9}
-          key={badge.label}
-          x={badge.fade.x}
-          y={0}
-        >
-          <div
-            className="rounded-full border bg-[#0C0C0C]/70 px-4 py-2 text-xs font-black uppercase leading-none tracking-widest shadow-[0_0_40px_rgba(215,226,234,0.08)] backdrop-blur sm:px-6 sm:py-3 sm:text-base md:text-xl"
-            style={{
-              borderColor: badge.color,
-              color: badge.color,
-            }}
-          >
-            <span>{badge.label}</span>
-            <span className="ml-2 font-light text-[#D7E2EA]/60">
-              {badge.detail}
-            </span>
-          </div>
-        </FadeIn>
-      ))}
-
-      <div className="relative z-10 flex flex-col items-center">
-        <div className="flex flex-col items-center gap-10 sm:gap-14 md:gap-16">
-          <FadeIn delay={0} y={40}>
-            <h2 className="hero-heading text-center text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight">
-              About 930
-            </h2>
-          </FadeIn>
-          <FadeIn>
-            <p className="max-w-[680px] break-keep px-2 text-center text-[clamp(1rem,1.8vw,1.3rem)] font-medium leading-relaxed text-[#D7E2EA]">
-              930스튜디오는 KOBACO에서 시작한 수원 영상 제작팀입니다.
-              지자체와 공공기관의 홍보영상, 브랜드 필름과 숏폼, AI 영상을 만들고 유튜브 채널을 운영합니다.
-              기획부터 촬영과 편집까지 제작자가 직접 소통합니다.
-            </p>
-          </FadeIn>
-        </div>
-        <FadeIn className="mt-9 w-full max-w-[360px] sm:mt-11 sm:max-w-none md:mt-12" delay={0.25} y={20}>
-          <ContactButtons showWork />
-        </FadeIn>
-      </div>
-    </section>
-  );
-}
-
-function ClientsSection() {
-  return (
-    <section id="clients" className="relative bg-[#0C0C0C] px-5 pb-24 pt-4 sm:px-8 sm:pb-28 md:px-10 md:pb-36">
-      <FadeIn className="pb-10 text-center" y={24}>
-        <h2 className="text-sm font-medium uppercase tracking-[0.35em] text-[#FFD400]">Partner Clients</h2>
-      </FadeIn>
-      <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-2 sm:gap-3">
-        {clientLogoRows.flat().map((logo) => (
-          <div
-            key={logo.alt}
-            className={`flex h-[78px] w-[calc(50%-4px)] items-center justify-center rounded-xl border px-3 sm:h-24 sm:w-[calc(33.333%-8px)] sm:rounded-2xl lg:h-32 lg:w-[calc(20%-10px)] lg:px-5 ${
-              logo.theme === "dark" ? "border-[#D7E2EA]/15 bg-[#111820]" : "border-white/10 bg-[#F7FAF4]"
-            }`}
-          >
-            <img alt={logo.alt} className="max-h-[42px] w-auto max-w-full object-contain lg:max-h-[68px]" loading="lazy" decoding="async" src={logo.src} />
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ServicesSection() {
-  return (
-    <section
-      id="services"
-      className="relative bg-white px-5 py-20 text-[#0C0C0C] sm:rounded-t-[50px] sm:px-8 sm:py-24 md:rounded-t-[60px] md:px-10 md:py-32 rounded-t-[40px]"
-    >
-      <FadeIn y={40}>
-        <h2 className="mb-16 text-center text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28">
-          Services
-        </h2>
-      </FadeIn>
-
-      <div className="mx-auto max-w-5xl">
-        {services.map((service, index) => (
-          <FadeIn delay={index * 0.1} key={service.number} y={30}>
-            <article className="grid grid-cols-[auto_1fr] items-center gap-5 border-t border-[rgba(12,12,12,0.15)] py-8 last:border-b sm:gap-8 sm:py-10 md:gap-12 md:py-12">
-              <span className="text-[clamp(3rem,10vw,140px)] font-black leading-none text-[#0C0C0C]">
-                {service.number}
-              </span>
-              <div>
-                <h3 className="text-[clamp(1rem,2.2vw,2.1rem)] font-medium uppercase leading-tight">
-                  {service.name}
-                </h3>
-                <p className="mt-3 max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-light leading-relaxed opacity-75">
-                  {service.description}
-                </p>
-                {"href" in service && service.href ? (
-                  <a
-                    className="group mt-5 inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#0C0C0C] px-5 py-2 text-xs font-medium uppercase tracking-widest transition duration-200 hover:bg-[#0C0C0C] hover:text-white sm:px-7 sm:py-2.5 sm:text-sm"
-                    href={service.href}
-                  >
-                    {service.linkLabel}
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-4 w-4 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </a>
-                ) : null}
-              </div>
-            </article>
-          </FadeIn>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ProjectsSection() {
-  return (
-    <section
-      id="projects"
-      className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-5 py-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:py-32"
-    >
-      <FadeIn y={40}>
-        <h2 className="hero-heading mb-16 text-center text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28">
-          Work
-        </h2>
-      </FadeIn>
-
-      <div className="mx-auto max-w-7xl">
-        {projects.map((project, index) => (
-          <ProjectCard
-            index={index}
-            key={project.number}
-            project={project}
-            totalCards={projects.length}
-          />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ProjectCard({
-  project,
-  index,
-  totalCards,
-}: {
-  project: (typeof projects)[number];
-  index: number;
-  totalCards: number;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "start start"],
-  });
-  const targetScale = 1 - (totalCards - 1 - index) * 0.03;
-  const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
-  const cardStyle = {
-    "--card-offset": `${index * 28}px`,
-    scale,
-  } as MotionStyle & Record<"--card-offset", string>;
-
-  return (
-    <div ref={containerRef} className="mb-10 last:mb-0 lg:min-h-[85vh]">
-      <motion.article
-        className="lg:sticky overflow-hidden rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 text-[#D7E2EA] sm:rounded-[50px] sm:p-6 lg:top-[calc(3rem+var(--card-offset))] md:rounded-[60px] md:p-8"
-        style={cardStyle}
-      >
-        <div className="mb-5 grid items-end gap-4 sm:mb-6 md:mb-8 lg:grid-cols-[auto_0.8fr_1fr_auto] lg:gap-6">
-          <span className="text-[clamp(3rem,10vw,140px)] font-black leading-[0.8] text-[#D7E2EA]">
-            {project.number}
-          </span>
-          <p className="text-sm font-medium uppercase tracking-widest opacity-70 sm:text-base">
-            {project.category}
-          </p>
-          <h3 className="break-keep text-[clamp(1.35rem,3.5vw,3.5rem)] font-black uppercase leading-none tracking-tight">
-            {project.name}
-          </h3>
-          <LiveProjectButton href={project.href} />
-        </div>
-
-        <div className={project.mixed ? "still-grid still-grid-ai" : "still-grid"}>
-          {project.images.map((image) => (
-            <img
-              key={image.src}
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-        </div>
-      </motion.article>
-    </div>
-  );
-}
-
-function FooterSection() {
-  const details: [label: string, value: string, href?: string][] = [
-    ["Company", "930studio"],
-    ["Business No.", "265-21-02406"],
-    ["Contact", "info@930studio.co.kr", contactHref],
-    ["Homepage", "930studio.co.kr", `${studioUrl}/`],
-    ["YouTube", "youtube.com/@930Studio", youtubeUrl],
-  ];
-
-  return (
-    <footer className="bg-[#0C0C0C] px-5 pb-10 pt-16 text-[#D7E2EA] sm:px-8 md:px-10 md:pb-14 md:pt-24">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 border-t border-[#D7E2EA]/20 pt-8 lg:flex-row lg:items-end lg:justify-between">
+    <section className="studio" id="about">
+      <div className="studio-body wrap">
         <div>
-          <p className="text-sm font-medium uppercase tracking-[0.35em] text-[#FFD400]">
-            Contents Creative Team
-          </p>
-          <h2 className="mt-4 text-[clamp(2.75rem,8vw,7rem)] font-black uppercase leading-none tracking-tight">
-            930studio
-          </h2>
+          <h2 className="display">Studio</h2>
+          <p className="studio-note">930스튜디오는 광고에 담을 이야기를 먼저 찾습니다. 기획부터 촬영과 편집까지, 영상을 만드는 사람이 직접 소통합니다.</p>
+          <p className="about-copy">사료 광고가 왜 공포물일까요?</p>
+          <p className="dim">강아지가 발을 핥는 소리도 한밤중에 들으면 섬뜩할 수 있죠. 아이누 2화에서는 소리의 정체를 숨기고, 불안해지는 주인공의 표정을 따라갔습니다.</p>
+          <a className="story-link" href={episodes[1].url} {...external}>공포의 발사탕 보기 <ArrowUpRight size={18} /></a>
         </div>
-
-        <dl className="grid gap-x-10 gap-y-4 text-sm sm:grid-cols-2 lg:min-w-[520px] md:text-base">
-          {details.map(([label, value, href]) => (
-            <div className="break-keep" key={label}>
-              <dt className="font-medium uppercase tracking-widest text-[#D7E2EA]/45">
-                {label}
-              </dt>
-              <dd className="mt-1 font-medium text-[#D7E2EA]">
-                {href ? (
-                  <a
-                    className="transition-opacity duration-200 hover:opacity-70"
-                    href={href}
-                    rel={href.startsWith("http") ? "noreferrer" : undefined}
-                    target={href.startsWith(youtubeUrl) ? "_blank" : undefined}
-                  >
-                    {value}
-                  </a>
-                ) : (
-                  value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div id="services">
+          <h3 className="eyebrow">Services</h3>
+          {services.map(([title, body]) => <div key={title}>
+            <h4>{title}</h4><p className="dim">{body}</p>
+          </div>)}
+        </div>
       </div>
-    </footer>
-  );
-}
-
-function IntroSection() {
-  return (
-    <div className="relative overflow-hidden bg-[#0C0C0C]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,#0C0C0C_0%,rgba(12,12,12,0.86)_32%,rgba(5,25,40,0.34)_54%,rgba(6,22,34,0.26)_70%,#0C0C0C_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[34vh] z-0 h-[190vh] w-[240vw] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,87,184,0.1)_0%,rgba(88,201,245,0.06)_42%,rgba(242,95,58,0.045)_64%,rgba(12,12,12,0)_92%)] blur-[96px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[72vh] z-0 h-[62vh] bg-[linear-gradient(180deg,rgba(7,26,40,0)_0%,rgba(7,26,40,0.2)_38%,rgba(7,26,40,0.2)_62%,rgba(7,26,40,0)_100%)] blur-2xl"
-      />
-      <div className="relative z-10">
-        <HeroSection />
-        <MarqueeSection />
+      <div className="strip">{[shots.interview, shots.coast, shots.channel, shots.urhey].map(s => <img loading="lazy" key={s.src} {...s} />)}</div>
+      <div className="wrap clients" id="clients">
+        <h3 className="eyebrow">Clients</h3>
+        <div>{clientLogoRows.flat().map(logo => <img key={logo.alt} loading="lazy" className={logo.theme ?? ""} src={logo.src} alt={logo.alt} />)}</div>
       </div>
-    </div>
+    </section>
   );
 }
 
-function App() {
-  return (
-    <main className="min-h-screen overflow-x-clip bg-[#0C0C0C] font-kanit">
-      <IntroSection />
-      <AboutSection />
-      <ClientsSection />
-      <ServicesSection />
-      <ProjectsSection />
-      <FooterSection />
-    </main>
-  );
+export default function App() {
+  return <><main><Hero /><Work /><Studio /></main><FooterSection /></>;
 }
-
-export { ContactButtons, FadeIn, FooterSection, aiVideoPath, contactHref, studioUrl, youtubeUrl };
-export default App;

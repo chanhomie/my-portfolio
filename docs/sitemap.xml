@@ -3,25 +3,31 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://930studio.co.kr/work/inu/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/inu/ep01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/inu/ep02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/inu/ep03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/inu/ep04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/inu/ep05.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://930studio.co.kr/</loc>
     <lastmod>2026-12-14</lastmod>
-    <image:image><image:loc>https://930studio.co.kr/assets/hero-camera-transparent-D92-N0L8.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/inu/ep03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-daily-ep10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/work/brand-main.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-35-0iHxkNbb.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/work/public-main.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/coway-berex-spec.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-5-MS-EerGq.jpeg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-6-Blb1Qz0P.jpeg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-7-cropped-CZnXhhPm.jpeg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-8-cropped-70geHZDy.jpeg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-9-C_RtPg27.jpeg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-5-MS-EerGq.jpeg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-35-0iHxkNbb.webp</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-26-B5h88QjV.webp</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-16-BAV8fUYs.webp</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/assets/bottom-urhey-BI3f6fxd.webp</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/work/public-sub.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/work/public-main.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/work/brand-main.jpg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/media/work/channel-sub.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/ai/coway-berex-spec.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/ai/g-daily-ep02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-urhey-BI3f6fxd.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://930studio.co.kr/ai-video/</loc>

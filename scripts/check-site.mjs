@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const base = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => readFileSync(resolve(base, file), "utf8");
 const origin = "https://" + read("dist/CNAME").trim();
-const dates = { "/": "2026-12-14", "/ai-video/": "2026-12-14" };
+const dates = { "/work/inu/": "2026-12-14", "/": "2026-12-14", "/ai-video/": "2026-12-14" };
 const media = new Set();
 const xml = str => str.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const seconds = iso => {
@@ -41,7 +41,20 @@ for (const [path, date] of Object.entries(dates)) {
   const text = html.split("<body>")[1].replace(/<[^>]*>/g, "").replaceAll("&amp;", "&");
   for (const q of faq) assert(text.includes(q.name) && text.includes(q.acceptedAnswer.text), q.name);
   assert.equal((html.match(/<details\b/g) || []).length, faq.length);
-  assert.equal((html.match(/<video\b/g) || []).length, videos.length);
+  const decorations = html.match(/<video\b[^>]*aria-hidden="true"[^>]*>/g) || [];
+  assert.equal(decorations.length, path === "/" ? 1 : 0);
+  assert.equal((html.match(/<video\b/g) || []).length, videos.length + decorations.length);
+  if (path === "/work/inu/") {
+    const episodes = graph.find(x => x["@type"] === "CreativeWorkSeries").hasPart;
+    assert.equal(new Set(episodes.map(e => e.url)).size, 5);
+    for (const [i, ep] of episodes.entries()) {
+      assert.equal(ep.episodeNumber, i + 1);
+      assert(html.includes(`href="${ep.url}"`) && html.includes(`src="${new URL(ep.image).pathname}"`));
+      assert(text.includes(ep.name) && text.includes(ep.description));
+      const s = seconds(ep.duration);
+      assert(text.includes(`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`));
+    }
+  }
   assert(graph.some(x => x["@type"] === "Organization" && x.name === "930스튜디오"));
   assert(graph.some(x => x["@type"] === "WebPage" && x.url === url));
   for (const [, attr, link] of html.matchAll(/(src|href|poster|content)="([^"]+)"/g)) {

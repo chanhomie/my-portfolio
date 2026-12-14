@@ -5,13 +5,20 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const { render, aiVideoJsonLd } = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")).href);
+const { render, aiVideoJsonLd, homeJsonLd, inuJsonLd } = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")).href);
 
 const pages = [
   {
     page: "home",
     file: "dist/index.html",
-    mustInclude: ["930Studio", "About 930", "Services", "Public Video", "AI Video", "265-21-02406"],
+    mustInclude: ["다음 화가", "궁금한 광고", "아이누 브랜드 숏드라마", "공공기관 AI 캐릭터 시리즈", "Services", "265-21-02406"],
+    jsonLd: homeJsonLd,
+  },
+  {
+    page: "inu",
+    file: "dist/work/inu/index.html",
+    mustInclude: ["아이누", "5부작", "공포의 발사탕", "다묘가정의 다이어트 대작전", "YouTube에서 보기"],
+    jsonLd: inuJsonLd,
   },
   {
     page: "ai-video",

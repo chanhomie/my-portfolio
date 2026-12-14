@@ -6,15 +6,6 @@
 export const aiLead =
   "930스튜디오는 Kling·Seedance로 생성한 AI 영상에 실사 촬영과 합성을 더해 홍보·광고 영상을 만듭니다. 캐릭터 설계부터 장면 생성, ElevenLabs 보이스, Magnific 업스케일, 편집까지 제작자가 직접 맡습니다.";
 
-// 홈 About 배지와 같은 모양으로 보이는 도구 배지
-export const aiBadges: { label: string; detail: string; color: string }[] = [
-  { label: "Kling", detail: "generate", color: "#FFD400" },
-  { label: "Seedance", detail: "generate", color: "#58C9F5" },
-  { label: "ElevenLabs", detail: "voice", color: "#F25F3A" },
-  { label: "Magnific", detail: "upscale", color: "#D7E2EA" },
-  { label: "Live-action", detail: "composite", color: "#FFD400" },
-];
-
 // 홈페이지에 영상을 올린 날짜 (VideoObject.uploadDate)
 export const aiVideoUploadDate = "2026-12-14";
 
