@@ -51,7 +51,7 @@ a,button { transition: color .2s, background-color .2s, border-color .2s }
 .hero::after { content: ''; background: linear-gradient(90deg,rgba(10,6,5,.72),rgba(10,6,5,.35) 38%,transparent 69%),linear-gradient(0deg,#070707a8,transparent 28%,transparent 78%,#0b080755) }
 .hero-copy { margin-block: auto; padding-block: clamp(46px,5.8vh,100px); position: relative }
 .hero-copy .eyebrow { font-size: clamp(12px,.96vw,17px); letter-spacing: .13em }
-.hero h1 { font-size: clamp(66px,min(6.75vw,11.4vh),138px); font-weight: 900; line-height: 1.12; letter-spacing: -.072em; margin: .25em 0 .26em -.055em }
+.hero h1 { font-size: clamp(66px,min(6.75vw,11.4vh),138px); font-weight: 900; line-height: 1.12; letter-spacing: -.062em; word-spacing: .075em; margin: .25em 0 .26em -.055em }
 .hero h1 span { color: var(--red); margin-left: .025em }
 .lead { font-weight: 500; font-size: clamp(15px,1.2vw,22px); color: #f6f4ef; line-height: 1.6; text-shadow: 0 1px 8px #0004 }
 .primary { display: inline-flex; align-items: center; gap: 12px; border-radius: 36px; background: var(--paper); color: #161616; padding: 15px 25px; font-size: clamp(15px,1.06vw,19px); font-weight: 700; margin-top: clamp(24px,3.6vh,54px) }
@@ -117,6 +117,7 @@ body:has(.gallery[open]) { overflow: hidden }
 .clients>div { display: grid; grid-template-columns: repeat(9,1fr); gap: 3.2%; align-items: center; margin-top: 34px }
 .clients img { filter: grayscale(1) invert(1); width: 100%; max-height: 62px; object-fit: contain; mix-blend-mode: screen }
 .clients img.dark { filter: grayscale(1) }
+.clients img[alt="URHEY"] { filter: grayscale(1) invert(1) brightness(2.4) }
 .site-footer { padding-block: clamp(65px,7vw,140px) 36px }
 .invite { margin: 26px 0 4px; font-size: clamp(26px,2.8vw,56px) }
 .mail-row,.mail-row a { display: flex; align-items: center; gap: 18px }
@@ -133,7 +134,7 @@ body:has(.gallery[open]) { overflow: hidden }
 /* Case studies */
 .case-page { padding-block: 48px 70px }
 .case-heading { margin: 55px 0 60px; align-items: end }
-.case-heading h1 { font-size: clamp(44px,5vw,100px); font-weight: 900; letter-spacing: -.065em; line-height: 1.14; margin-top: 20px }
+.case-heading h1 { font-size: clamp(44px,5vw,100px); font-weight: 900; letter-spacing: -.055em; word-spacing: .04em; line-height: 1.14; margin-top: 20px }
 .case-heading>div:last-child { font-size: clamp(18px,1.37vw,26px); line-height: 1.72; letter-spacing: -.033em; max-width: 620px }
 .case-meta { display: flex; gap: 20px; color: #bcbab7; margin-top: 22px; font-size: clamp(14px,1vw,20px) }
 .case-meta a { border-bottom: 1px solid #777 }
@@ -178,6 +179,15 @@ body:has(.gallery[open]) { overflow: hidden }
   .episode-link { align-self: start; font-size: 13px }
   .episode h2 { margin: 4px 0 }
   .colophon { gap: 18px }
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1) {
+  .hero { min-height: clamp(810px,83svh,1160px); background: #100d0c }
+  .reel { height: 69%; object-position: 53% 24%; background: #100d0c url('/media/inu/cover.jpg') 53% 24% / cover no-repeat }
+  .hero::after { background: linear-gradient(180deg,#0c090777,transparent 22%,transparent 35%,#100d0ce0 63%,#100d0c 68%) }
+  .hero-copy { margin-block: auto 0; padding-block: 40px }
+  .hero h1 { font-size: clamp(56px,6.75vw,85px) }
+  .hero .lead { max-width: none }
+  .phone-break { display: none }
 }
 @media(max-width:760px) {
   .site-head { height: 72px; grid-template-columns: 1fr auto auto; gap: 14px }
