@@ -1,1 +1,0 @@
-import{j as e,R as r,b as a,c as o}from"./index-D0wpAvD2.js";const t=document.getElementById("root"),s=e.jsx(r.StrictMode,{children:e.jsx(a,{})});t.hasChildNodes()?o.hydrateRoot(t,s):o.createRoot(t).render(s);

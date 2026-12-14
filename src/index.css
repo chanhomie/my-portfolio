@@ -82,15 +82,22 @@ img {
 .still-grid img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   border-radius: clamp(10px, 2vw, 28px);
   object-fit: cover;
+}
+/* Leave the large still's HTML width/height ratio in place during lazy loading. */
+@media (max-width: 767px) {
+  .still-grid:not(.still-grid-ai) img:not(:last-child) {
+    aspect-ratio: 16 / 9;
+  }
+}
+.still-grid img[src$="/public-sub.jpg"] {
+  object-position: right center;
 }
 .still-grid:not(.still-grid-ai) img:last-child,
 .still-grid-ai img:first-child {
   grid-column: 1 / -1;
   grid-row: 1;
-  aspect-ratio: auto;
 }
 .still-grid-ai img:not(:first-child) {
   aspect-ratio: 9 / 16;
@@ -104,7 +111,7 @@ img {
   .still-grid:not(.still-grid-ai) img {
     height: 100%;
     min-height: 0;
-    aspect-ratio: auto;
+    min-width: 0;
   }
   .still-grid:not(.still-grid-ai) img:last-child {
     grid-column: 2;
