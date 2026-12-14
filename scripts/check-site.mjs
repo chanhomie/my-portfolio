@@ -35,6 +35,10 @@ for (const [path, date] of Object.entries(dates)) {
   assert(html.includes(`property="og:url" content="${url}"`));
   assert(html.includes('name="robots" content="index,follow'));
   assert(!/noindex|네이버_서치|구글_서치/.test(html));
+  if (path === "/") {
+    assert(!/검단구|public-(main|sub)\.jpg/.test(html));
+    assert.equal((html.match(/<article\b/g) || []).length, 9);
+  }
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])["@graph"];
   const videos = graph.filter(x => x["@type"] === "VideoObject");
   const faq = graph.find(x => x["@type"] === "FAQPage")?.mainEntity ?? [];

@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowUp, ArrowLeft, Menu, X, Copy, Check } from "lucide-react";
+import { ArrowUpRight, ArrowUp, ArrowLeft, Copy, Check } from "lucide-react";
 import { useState } from "react";
 
 export const email = "info@930studio.co.kr";
@@ -6,26 +6,29 @@ export const external = { target: "_blank", rel: "noopener noreferrer" };
 export const youtube = "https://www.youtube.com/@930Studio";
 
 function Wordmark() {
-  return <a href="/" className="wordmark" aria-label="930스튜디오 홈">930STUDIO<i /></a>;
+  return (
+    <a href="/" className="wordmark" aria-label="930스튜디오 홈">
+      <svg aria-hidden="true" viewBox="0 0 163 62" fill="currentColor">
+        <g transform="translate(9 1) skewX(-8)" fillRule="evenodd">
+          <path d="M0 42h18c1 4 4 5 7 5 6 0 9-5 9-14-4 4-9 6-15 6C8 39 0 33 0 21 0 8 11 0 26 0c18 0 27 10 27 29 0 20-11 31-28 31C10 60 1 53 0 42Zm18-21c0 5 3 8 8 8s8-4 8-8-3-8-8-8-8 3-8 8Z"/>
+          <path d="M53 19C54 7 63 0 79 0c15 0 24 6 24 16 0 6-4 11-11 13 8 1 12 6 12 13 0 11-10 18-26 18-17 0-26-7-26-20h18c0 5 4 7 8 7 5 0 8-2 8-6s-3-6-9-6h-5V24h5c5 0 8-2 8-6s-3-5-7-5-7 2-7 6Z"/>
+          <path d="M104 30C104 10 114 0 130 0s26 10 26 30-10 30-26 30-26-10-26-30Zm18 0c0 12 2 17 8 17s8-5 8-17-2-17-8-17-8 5-8 17Z"/>
+        </g>
+      </svg>
+      <span>STUDIO</span>
+    </a>
+  );
 }
 
 export function Header({ home = false }: { home?: boolean }) {
-  const [open, setOpen] = useState(false);
   return (
-    <header className={'site-head wrap' + (open ? ' is-open' : '')} id="top"
-      onKeyDown={e => { if (e.key === "Escape") { setOpen(false); document.getElementById("menu-toggle")?.focus(); } }}
-      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+    <header className="site-head wrap" id="top">
       <Wordmark />
-      <nav aria-label="주 메뉴" id="navigation" onClick={() => setOpen(false)}>
+      <nav aria-label="주 메뉴">
         <a href={home ? "#projects" : "/#projects"}>Work</a>
         <a href={home ? "#about" : "/#about"}>Studio</a>
-        <a href="/ai-video/">AI Video <ArrowUpRight size={15} /></a>
       </nav>
-      <a className="contact-link" href="#contact" onClick={() => setOpen(false)}>제작 문의 <ArrowUpRight size={17} /></a>
-      <button type="button" className="menu-toggle" aria-controls="navigation" id="menu-toggle"
-        aria-expanded={open} aria-label={open ? "메뉴 닫기" : "메뉴 열기"} onClick={() => setOpen(!open)}>
-        {open ? <X /> : <Menu />}
-      </button>
+      <a className="contact-link" href="#contact" aria-label="Contact 제작 문의">Contact <ArrowUpRight size={17} /></a>
     </header>
   );
 }
@@ -47,9 +50,7 @@ export function FooterSection() {
   }
   return (
     <footer id="contact" className="wrap site-footer">
-      <h2 className="eyebrow">Contact</h2>
-      <p className="invite">어떤 이야기를 만들까요?</p>
-      <p className="dim">영상의 주제와 공개할 채널, 희망 일정을 보내주세요. 제작자가 직접 답해드립니다.</p>
+      <h2 className="footer-label">Contact &nbsp; / &nbsp; 제작 문의</h2>
       <div className="mail-row">
         <a href={"mailto:" + email}>{email}<ArrowUpRight /></a>
         <button className="circle" onClick={copyEmail} aria-label="이메일 주소 복사" title="이메일 주소 복사">

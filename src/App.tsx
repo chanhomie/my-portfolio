@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight, Pause, Play, X, Images } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, X, Images, ArrowLeft, ArrowRight } from "lucide-react";
 import { episodes, inuPath } from "./episodes";
 import { Header, FooterSection, external } from "./Site";
 
 import bottomLazy16 from "./assets/bottom-lazy-16.webp";
 import bottomLazy26 from "./assets/bottom-lazy-26.webp";
 import bottomLazy35 from "./assets/bottom-lazy-35.webp";
-import bottomUrhey from "./assets/bottom-urhey.webp";
 import clientGyeonggiLogo from "./assets/client-gyeonggi-lifelong-learning-center-logo.png";
 import clientHwaseongLogo from "./assets/client-hwaseong-special-city-logo.png";
 import clientKobacoLogo from "./assets/client-kobaco-logo.png";
@@ -18,9 +17,6 @@ import clientUrheyLogo from "./assets/client-urhey-logo.png";
 import clientXtronLogo from "./assets/client-xtron-logo.png";
 import thumbnail5 from "./assets/thumbnail-5.jpeg";
 import thumbnail6 from "./assets/thumbnail-6.jpeg";
-import thumbnail7Cropped from "./assets/thumbnail-7-cropped.jpeg";
-import thumbnail8Cropped from "./assets/thumbnail-8-cropped.jpeg";
-import thumbnail9 from "./assets/thumbnail-9.jpeg";
 
 type Still = {
   src: string;
@@ -36,17 +32,9 @@ function still(src: string, alt: string, width = 1280, height = 720): Still {
 const shots = {
   dog: still(thumbnail5, "아이누 영상에서 거실 방석에 앉아 있는 반려견"),
   city: still(thumbnail6, "화성특례시 홍보영상에서 헤드폰을 쓴 출연자"),
-  interview: still(thumbnail7Cropped, "자료 보관실에서 진행한 인터뷰", 480, 204),
-  coast: still(thumbnail8Cropped, "바위 해안을 배경으로 한 선글라스 모델", 480, 204),
-  salt: still(thumbnail9, "창가에서 SALT SAVE US 제품을 바라보는 모델"),
   razor: still(bottomLazy35, "레이지 소사이어티 광고에서 면도 후 피부를 확인하는 모델"),
   shave: still(bottomLazy26, "면도기를 사용하는 모델의 클로즈업"),
   gel: still(bottomLazy16, "시카 셰이빙 젤 제품 클로즈업"),
-  urhey: still(bottomUrhey, "베이지색 배경의 어헤이 헤어 제품"),
-  office: still("/media/work/public-main.jpg", "검단구청 앞에서 웃으며 구청을 소개하는 리포터", 1600, 720),
-  health: still("/media/work/public-sub.jpg", "검단구보건소를 소개하는 리포터", 1200, 540),
-  party: still("/media/work/brand-main.jpg", "텐트서울 SALT SAVE US 제품을 중심으로 친구들이 건배하는 장면", 1600, 800),
-  channel: still("/media/work/channel-sub.jpg", "카페에서 카메라를 보며 전시 이야기를 나누는 출연자", 1280, 576),
   bed: still("/media/ai/coway-berex-spec.jpg", "구름 위 모션베드에 누운 모델을 그린 BEREX 개인 작업"),
   pool: still("/media/ai/g-shortform-ep01.jpg", "수영장에서 튜브를 잡은 AI 다람쥐 캐릭터", 720, 1280),
 };
@@ -73,111 +61,184 @@ const clientLogoRows: ClientLogo[][] = [
   ],
 ];
 
-const categories = ["전체", "숏드라마", "AI 영상", "브랜드 필름", "공공기관"] as const;
+const categories = ["전체", "숏드라마", "브랜드 필름", "스포츠", "공공기관", "AI 영상"] as const;
 type Category = typeof categories[number];
 type Project = {
-  title: string; tags: Category[]; summary: string;
-  cover: Still[]; url?: string; action?: string;
+  title: string;
+  kind: string;
+  tags: Category[];
+  url?: string;
+  cover: Still[];
   gallery?: Still[];
+  alternate?: Still;
 };
-
+const salt = still("/media/films/gathering.jpg", "SALT SAVE US 소금단지를 앞에 두고 건배하는 사람들", 1920,960);
+const sunshine = still("/media/films/sun.jpg","햇살이 비치는 거실과 소금단지",1920,960);
+const portrait = still("/media/films/salt.jpg","해 질 무렵 소금단지를 바라보는 모델",1920,960);
+const tent: Project = {
+  title: "Tentseoul — Salt Save Us", kind: "텐트서울 · 브랜드 필름", tags: ["브랜드 필름"],
+  cover: [salt], alternate: sunshine, gallery: [salt, portrait, sunshine],
+  url: "https://www.youtube.com/watch?v=Pa-B1nnyLiw",
+};
+const inu: Project = {
+  title: "아이누 브랜드 숏드라마", kind: "INU · 5부작", tags: ["숏드라마"],
+  cover: [still(episodes[2].image,episodes[2].alt,1120,630)],
+  alternate: still(episodes[3].image,episodes[3].alt,1120,630), url: inuPath,
+};
+const lazy: Project = {
+  title: "Lazy Society", kind: "레이지 소사이어티 · 제품 광고", tags: ["브랜드 필름"],
+  cover: [shots.razor], gallery: [shots.razor, shots.shave, shots.gel], alternate: shots.shave,
+};
 const projects: Project[] = [
+  inu, lazy,
   {
-    title: "아이누 브랜드 숏드라마", tags: ["숏드라마"],
-    summary: "반려동물의 식사 고민을 다룬 로맨스, 공포, 코미디",
-    cover: [still(episodes[2].image, episodes[2].alt, 1120, 630)],
-    url: inuPath, action: "5부작 보기",
+    title: "WWOC — Run Trip", kind: "양양 런트립 · 스포츠", tags: ["스포츠"],
+    cover: [still("/media/films/run.jpg","양양 해변에서 달리기를 준비하는 지니 코치",396,167)],
+    alternate: still("/media/films/sea.jpg","하늘에서 본 양양 해안선",400,167),
+    url: "https://www.youtube.com/watch?v=Tke62smZK34",
+  },
+  tent,
+  {
+    title: "반려동물과 나의 다른 시간", kind: "아이누 · 브랜드 필름", tags: ["브랜드 필름"],
+    cover: [shots.dog], url: "https://www.youtube.com/watch?v=IMszBZYmHzA",
   },
   {
-    title: "공공기관 AI 캐릭터 시리즈", tags: ["AI 영상", "공공기관"],
-    summary: "다람쥐의 여행과 직장인의 하루를 각 10편씩 담은 숏폼",
-    cover: [shots.pool, still("/media/ai/g-daily-ep10.jpg", "밤에 강변을 달리는 캐릭터", 720, 1280),
-      still("/media/ai/g-shortform-ep04.jpg", "곤돌라를 탄 다람쥐", 720, 1280)],
-    url: "/ai-video/#works", action: "20편 중 6편 보기",
+    title: "5FIVEX — Track Day", kind: "트랙데이 · 모터스포츠", tags: ["스포츠"],
+    cover: [still("/media/films/race.jpg","트랙에서 코너를 도는 노란색 경주차",372,168)],
+    alternate: still("/media/films/race2.jpg","연기를 일으키는 두 대의 경주차",404,168),
+    url: "https://www.youtube.com/watch?v=Hq6-Px96Lrg",
   },
   {
-    title: "텐트서울  ·  SALT SAVE US", tags: ["브랜드 필름"],
-    summary: "한자리에 놓인 액막이 소금단지를 중심으로 달라지는 하루의 풍경",
-    cover: [shots.party], gallery: [shots.party, shots.salt],
-    url: "https://www.youtube.com/watch?v=Pa-B1nnyLiw", action: "YouTube에서 보기",
+    title: "공공기관 AI 캐릭터 시리즈", kind: "캐릭터 2종 · 20편 중 6편 공개", tags: ["공공기관","AI 영상"],
+    cover: [shots.pool, still("/media/ai/g-daily-ep10.jpg","강변에서 달리는 캐릭터",720,1280),
+      still("/media/ai/g-shortform-ep04.jpg","다람쥐 캐릭터의 여행",720,1280)],
+    url: "/ai-video/#works",
   },
   {
-    title: "레이지 소사이어티", tags: ["브랜드 필름"],
-    summary: "면도날이 닿는 순간부터 손끝으로 피부를 확인하기까지",
-    cover: [shots.razor], gallery: [shots.razor, shots.shave, shots.gel],
+    title: "화성특례시", kind: "공공기관 · 도시 홍보", tags: ["공공기관"], cover: [shots.city],
   },
   {
-    title: "검단구청과 검단구보건소", tags: ["공공기관"],
-    summary: "리포터와 함께 둘러보는 구청과 보건소",
-    cover: [shots.office], gallery: [shots.office, shots.health],
-  },
-  {
-    title: "코웨이 BEREX 모션베드", tags: ["AI 영상"],
-    summary: "구름 위 침대를 상상한 30초 AI 광고 · 개인 작업",
-    cover: [shots.bed], url: "/ai-video/#coway-berex-spec", action: "개인 작업 보기",
-  },
-  {
-    title: "아이누 브랜드 필름", tags: ["브랜드 필름"],
-    summary: "반려동물과 나에게 다르게 흐르는 시간",
-    cover: [shots.dog], url: "https://www.youtube.com/watch?v=IMszBZYmHzA", action: "YouTube에서 보기",
-  },
-  {
-    title: "화성특례시 홍보영상", tags: ["공공기관"],
-    summary: "헤드폰을 쓴 주인공의 시선으로 만나는 화성특례시",
-    cover: [shots.city],
+    title: "BEREX — Motion Bed", kind: "AI 광고 · 개인 작업", tags: ["AI 영상"], cover: [shots.bed],
+    url: "/ai-video/#coway-berex-spec",
   },
 ];
 
-function Hero() {
-  const reel = useRef<HTMLVideoElement>(null);
-  const progress = useRef<HTMLSpanElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    const video = reel.current!;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const preference = () => {
-      if (motion.matches) video.pause();
-      else void video.play().catch(() => {});
-    };
-    preference();
-    motion.addEventListener("change", preference);
-    return () => motion.removeEventListener("change", preference);
-  }, []);
+type Feature = {
+  project: Project; first: string; last: string; meta: string; action: string;
+  poster: string; video?: string;
+};
+const features: Feature[] = [
+  { project: tent, first: "Salt", last: "Save Us", meta: "Tentseoul  /  Brand Film", action: "본편 보기",
+    poster: salt.src, video: "/media/films/salt.mp4" },
+  { project: inu, first: "INU", last: "Series", meta: "아이누  /  숏드라마 5부작", action: "전편 보기",
+    poster: "/media/inu/cover.jpg", video: "/media/inu/reel.mp4" },
+  { project: lazy, first: "Lazy", last: "Society", meta: "Lazy Society  /  Commercial", action: "스틸컷 보기",
+    poster: shots.razor.src },
+];
 
+type OpenGallery = (p: Project) => void;
+function Hero({ show }: { show: OpenGallery }) {
+  const [selected, select] = useState(0);
+  const [paused, pause] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [stillMode, setStillMode] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const stage = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const touch = useRef<[number,number]>();
+  const elapsed = useRef(0);
+  const feature = features[selected];
+  const pick = (n: number) => {
+    elapsed.current = 0;
+    setStillMode(false);
+    select((n + features.length) % features.length);
+  };
+  useEffect(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    function preference() { pause(reduce.matches); }
+    preference();
+    reduce.addEventListener("change", preference);
+    const observer = new IntersectionObserver(entries => setInView(entries[0].isIntersecting), { threshold: 0.12 });
+    observer.observe(stage.current!);
+    return () => { observer.disconnect(); reduce.removeEventListener("change", preference); };
+  }, []);
+  useEffect(() => {
+    const el = video.current;
+    if (paused || !inView) { el?.pause(); return; }
+    if (el && !stillMode) {
+      let active = true;
+      void el.play().catch(() => { if (active) setStillMode(true); });
+      return () => { active = false; };
+    }
+    let last = performance.now();
+    const clock = window.setInterval(() => {
+      const now = performance.now();
+      if (!document.hidden) elapsed.current += now - last;
+      last = now;
+      if (progress.current) progress.current.style.transform = "scaleX(" + Math.min(elapsed.current / 6500,1) + ")";
+      if (elapsed.current >= 6500) pick(selected + 1);
+    },80);
+    return () => window.clearInterval(clock);
+  }, [selected, paused, inView, stillMode]);
+  const caption = <>
+    <span className="credit">{feature.meta}</span>
+    <span className="film-name">{feature.first} <em>{feature.last}</em></span>
+    <span className="film-open">{feature.video ? <Play fill="currentColor" size={12}/> : <Images size={16}/>} {feature.action}</span>
+  </>;
   return (
-    <section className="hero">
-      <video className="reel" aria-hidden="true" ref={reel} poster="/media/inu/cover.jpg"
-        src="/media/inu/reel.mp4" preload="none" muted loop playsInline
-        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setError(true)}
-        onTimeUpdate={({ currentTarget: v }) => {
-          if (progress.current && v.duration) progress.current.style.transform = 'scaleX(' + v.currentTime / v.duration + ')';
-        }} />
-      <Header home />
-      <div className="hero-copy wrap">
-        <p className="eyebrow">930studio &nbsp; / &nbsp; Video Production</p>
-        <h1>다음 화가 <br />궁금한 광고<span>.</span></h1>
-        <p className="lead">브랜드 숏드라마와 AI 캐릭터 시리즈를 만드는<br className="phone-break" /> 영상 제작사, 930스튜디오</p>
-        <a className="primary" href={inuPath}><Play size={16} fill="currentColor" />아이누 5부작 보기</a>
+    <section className="cinema" ref={stage} aria-label="대표작"
+      onKeyDown={e => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          pick(selected + (e.key === "ArrowRight" ? 1 : -1));
+        }
+      }}
+      onTouchStart={e => { const p = e.touches[0]; touch.current = [p.clientX, p.clientY]; }}
+      onTouchEnd={e => {
+        if (!touch.current) return;
+        const p = e.changedTouches[0], dx = p.clientX-touch.current[0], dy = p.clientY-touch.current[1];
+        if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) pick(selected + (dx<0 ? 1 : -1));
+        touch.current = undefined;
+      }}>
+      <h1 className="sr-only">930스튜디오 — 브랜드 필름과 숏드라마를 만드는 영상 제작사</h1>
+      <div key={selected} className={"screen shot-" + selected}>
+        {feature.video && !stillMode
+          ? <video ref={video} aria-hidden="true" playsInline muted poster={feature.poster} src={feature.video} preload="none"
+              onEnded={() => pick(selected+1)} onError={() => setStillMode(true)}
+              onTimeUpdate={({currentTarget: v}) => {
+                if (progress.current && v.duration) progress.current.style.transform = "scaleX(" + v.currentTime / v.duration + ")";
+              }} />
+          : <img src={feature.poster} alt="" />}
       </div>
-      <div className="hero-base wrap">
-        <a href="#projects"><ArrowDown strokeWidth={1.7} size={18} /> Work</a>
-        <div className="reel-info">
-          <span>아이누 &nbsp; / &nbsp; 브랜드 숏드라마</span>
-          {!error && <>
-            <span className="track" aria-hidden="true"><span ref={progress} /></span>
-            <button className="circle" aria-label={playing ? "배경 영상 일시 정지" : "배경 영상 재생"} onClick={() => {
-              const v = reel.current!;
-              if (v.paused) void v.play().catch(() => setError(true));
-              else v.pause();
-            }}>{playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}</button>
-          </>}
+      <Header home />
+      <div className="feature-area wrap">
+        <div className="title-area" key={selected}>
+          {feature.project.url
+            ? <a href={feature.project.url} {...(feature.project.url.startsWith("https:") ? external : {})}>{caption}</a>
+            : <button aria-haspopup="dialog" onClick={()=>show(feature.project)}>{caption}</button>}
+        </div>
+        <div className="selector" role="group" aria-label="대표작 선택">
+          <div className="previews">
+            {features.map((f,n) =>
+              <button key={f.first} onClick={() => { if (n !== selected) pick(n); }}
+                aria-label={f.project.title} aria-pressed={selected===n}>
+                <img alt="" src={f.poster} />
+                {selected===n && <span className="position"><span ref={progress}/></span>}
+              </button>)}
+          </div>
+          <div className="paging">
+            <span>0{selected+1} &nbsp;/&nbsp; 0{features.length}</span>
+            <button onClick={()=>pick(selected-1)} aria-label="이전 작품"><ArrowLeft /></button>
+            <button onClick={()=>pause(!paused)} aria-label={paused ? "대표작 재생":"대표작 일시 정지"}>
+              {paused ? <Play size={14} fill="currentColor"/> : <Pause size={14} fill="currentColor"/>}
+            </button>
+            <button onClick={()=>pick(selected+1)} aria-label="다음 작품"><ArrowRight /></button>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
 function Gallery({ project, close }: { project: Project; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
@@ -214,85 +275,80 @@ function Gallery({ project, close }: { project: Project; close: () => void }) {
   );
 }
 
-function Work() {
-  const [category, setCategory] = useState<Category>("전체");
-  const [current, setCurrent] = useState<Project>();
-  const filtered = projects.filter(p => category === "전체" || p.tags.includes(category));
+function Work({ show }: { show: OpenGallery }) {
+  const [filter,setFilter] = useState<Category>("전체");
+  const [list,setList] = useState(false);
+  const results = projects.filter(p => filter === "전체" || p.tags.includes(filter));
   return (
-    <section className="work wrap" id="projects" aria-labelledby="works-heading">
+    <section className="work wrap" id="projects" aria-labelledby="work-title">
       <div className="work-head" id="work">
-        <h2 className="display" id="works-heading">Work<sup aria-live="polite">{String(filtered.length).padStart(2,"0")}</sup></h2>
-        <div role="group" aria-label="작업 종류" className="filters">
-          {categories.map(c => (
-            <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>
-          ))}
+        <h2 className="display" id="work-title">Selected <em>Work</em></h2>
+        <div className="options">
+          <label className="choose">
+            <select value={filter} aria-label="작업 분야" onChange={e => setFilter(e.target.value as Category)}>
+              {categories.map(c => <option key={c} value={c}>{c==="전체" ? "전체 작품" : c}</option>)}
+            </select>
+            <ChevronDown size={15}/>
+          </label>
+          <span className="mode">
+            <button aria-pressed={!list} onClick={()=>setList(false)}>Grid</button>
+            <button aria-pressed={list} onClick={()=>setList(true)}>List</button>
+          </span>
         </div>
       </div>
-      <div className="project-grid">
-        {filtered.map(project => {
-          const label = project.action ?? "스틸컷 보기";
-          const card = <>
-            <div className="cover">
-              {project.cover.map(s => <img key={s.src} {...s} loading="lazy" />)}
-              <span className="action">{project.url ? <Play size={12} fill="currentColor" /> : <Images size={15} />}{label}</span>
-            </div>
-            <div className="project-caption">
-              <div>
-                <h3>{project.title}</h3>
-                <p className="dim">{project.summary}</p>
-              </div>
-              <ArrowUpRight strokeWidth={1.6} />
-            </div>
+      <p className="sr-only" role="status">작업 {results.length}개</p>
+      <div className={list ? "index-list" : "index-grid" + (filter === "전체" ? " arranged":"")}>
+        {results.map((p,i) => {
+          const body = <>
+            <span className="num">{String(i+1).padStart(2,"0")}</span>
+            <span className="work-image">
+              {p.cover.map(s => <img key={s.src} {...s} loading="lazy" />)}
+              {p.alternate && <img {...p.alternate} alt="" className="alternate" loading="lazy" />}
+              <span className="hover-label">{!p.url ? "스틸컷 보기" : p.url.startsWith("https:") ? "Play film ↗" : "View project →"}</span>
+            </span>
+            <span className="title">{p.title}</span>
+            <span className="type">{p.kind}</span>
+            <span className="format">{p.url ? <ArrowUpRight/> : <Images/>}</span>
           </>;
-          return <article key={project.title}>
-            {project.url
-              ? <a href={project.url} {...(project.url.startsWith("https:") ? external : {})}>{card}</a>
-              : <button type="button" aria-haspopup="dialog" onClick={() => setCurrent(project)}>{card}</button>}
-            {project.url && project.gallery &&
-              <button className="extra-gallery circle" aria-label={project.title + " 스틸컷 보기"}
-                aria-haspopup="dialog" onClick={() => setCurrent(project)}><Images size={18} /></button>}
+          return <article className="entry" key={p.title}>
+            {p.url ? <a className="open-project" href={p.url} {...(p.url.startsWith("https:") ? external : {})}>{body}</a>
+              : <button className="open-project" aria-haspopup="dialog" onClick={()=>show(p)}>{body}</button>}
+            {p.gallery && p.url && <button className="more-stills" aria-label={p.title+" 스틸컷 보기"}
+              aria-haspopup="dialog" onClick={()=>show(p)}><Images size={18} /></button>}
           </article>;
         })}
       </div>
-      {current && <Gallery project={current} close={() => setCurrent(undefined)} />}
     </section>
   );
 }
 
-const services = [
-  ["브랜드 숏드라마", "제품을 쓰는 사람의 고민에서 출발해 대본을 쓰고, 회차마다 다른 사건을 만듭니다."],
-  ["AI 캐릭터 시리즈", "캐릭터의 표정과 목소리를 정하고, 여러 편에 걸쳐 같은 주인공의 이야기를 이어갑니다."],
-  ["브랜드 필름 · 공공기관 홍보영상", "제품을 사용하는 순간이나 시민이 서비스를 만나는 현장을 직접 촬영합니다."],
-  ["유튜브 채널 운영", "정기 코너 기획부터 출연자 섭외, 촬영과 편집, 업로드와 성과 분석까지 맡습니다."],
-];
-
 function Studio() {
   return (
     <section className="studio" id="about">
-      <div className="studio-body wrap">
-        <div>
-          <h2 className="display">Studio</h2>
-          <p className="studio-note">930스튜디오는 광고에 담을 이야기를 먼저 찾습니다. 기획부터 촬영과 편집까지, 영상을 만드는 사람이 직접 소통합니다.</p>
-          <p className="about-copy">사료 광고가 왜 공포물일까요?</p>
-          <p className="dim">강아지가 발을 핥는 소리도 한밤중에 들으면 섬뜩할 수 있죠. 아이누 2화에서는 소리의 정체를 숨기고, 불안해지는 주인공의 표정을 따라갔습니다.</p>
-          <a className="story-link" href={episodes[1].url} {...external}>공포의 발사탕 보기 <ArrowUpRight size={18} /></a>
+      <div className="wrap">
+        <div className="bio">
+          <h2 className="display">The <em>Studio</em></h2>
+          <div>
+            <p>930스튜디오는 윤찬호 감독이 이끄는 영상 제작사입니다.</p>
+            <p>텐트서울에서는 카메라를 한자리에 두고 소금단지 뒤로 사람과 풍경이 바뀌게 했습니다. 아이누에서는 강아지가 발을 핥는 소리로 공포물 한 편을 만들었고요.</p>
+            <p id="services">브랜드 필름, 숏드라마, 공공기관 홍보영상과 유튜브 시리즈를 기획하고 촬영하고 편집합니다.</p>
+            <a href="/ai-video/" className="more-link">AI 영상 제작 사례 <ArrowUpRight size={17}/></a>
+          </div>
         </div>
-        <div id="services">
-          <h3 className="eyebrow">Services</h3>
-          {services.map(([title, body]) => <div key={title}>
-            <h4>{title}</h4><p className="dim">{body}</p>
-          </div>)}
+        <div className="clients" id="clients">
+          <h3>Selected Clients</h3>
+          <div>{clientLogoRows.flat().map(logo => <img key={logo.alt} loading="lazy" className={logo.theme ?? ""} src={logo.src} alt={logo.alt} />)}</div>
         </div>
-      </div>
-      <div className="strip">{[shots.interview, shots.coast, shots.channel, shots.urhey].map(s => <img loading="lazy" key={s.src} {...s} />)}</div>
-      <div className="wrap clients" id="clients">
-        <h3 className="eyebrow">Clients</h3>
-        <div>{clientLogoRows.flat().map(logo => <img key={logo.alt} loading="lazy" className={logo.theme ?? ""} src={logo.src} alt={logo.alt} />)}</div>
       </div>
     </section>
   );
 }
 
 export default function App() {
-  return <><main><Hero /><Work /><Studio /></main><FooterSection /></>;
+  const [current,setCurrent] = useState<Project>();
+  return <>
+    <main><Hero show={setCurrent}/><Work show={setCurrent}/><Studio/></main>
+    <FooterSection/>
+    {current && <Gallery project={current} close={()=>setCurrent(undefined)}/>}
+  </>;
 }

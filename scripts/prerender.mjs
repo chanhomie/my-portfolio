@@ -11,7 +11,7 @@ const pages = [
   {
     page: "home",
     file: "dist/index.html",
-    mustInclude: ["다음 화가", "궁금한 광고", "아이누 브랜드 숏드라마", "공공기관 AI 캐릭터 시리즈", "Services", "265-21-02406"],
+    mustInclude: ["Salt", "Save Us", "5FIVEX", "WWOC", "아이누 브랜드 숏드라마", "공공기관 AI 캐릭터 시리즈", "윤찬호 감독", "265-21-02406"],
     jsonLd: homeJsonLd,
   },
   {

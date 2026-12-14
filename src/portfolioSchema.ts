@@ -6,9 +6,9 @@ const orgId = site + "#organization";
 const org = {
   "@type": "Organization", "@id": orgId, name: "930스튜디오",
   alternateName: ["930studio", "930Studio", "930 스튜디오"], url: site,
-  logo: site + "logo-512.png", image: site + "media/inu/cover.jpg",
-  slogan: "다음 화가 궁금한 광고.",
-  description: "브랜드 숏드라마와 AI 캐릭터 시리즈를 만드는 영상 제작사, 930스튜디오",
+  logo: site + "logo-512.png", image: site + "media/films/gathering.jpg",
+  founder: { "@type": "Person", name: "윤찬호" },
+  description: "930스튜디오는 윤찬호 감독이 이끄는 영상 제작사입니다. 브랜드 필름, 숏드라마, 스포츠 영상과 공공기관 콘텐츠를 만듭니다.",
   email: "info@930studio.co.kr", taxID: "265-21-02406",
   address: { "@type": "PostalAddress", addressLocality: "수원시", addressCountry: "KR" },
   sameAs: ["https://www.youtube.com/@930Studio"],
@@ -25,9 +25,9 @@ const website = {
 };
 const webPage = {
   "@type": "WebPage", "@id": site + "#webpage", url: site,
-  name: "930스튜디오 | 브랜드 숏드라마·AI 캐릭터 시리즈 영상 제작",
+  name: "930스튜디오 — 930 Studio | 브랜드 필름 · 숏드라마 · 스포츠 영상 제작",
   inLanguage: "ko-KR", isPartOf: { "@id": website["@id"] }, about: { "@id": orgId },
-  primaryImageOfPage: { "@type": "ImageObject", url: org.image, width: 1600, height: 900 },
+  primaryImageOfPage: { "@type": "ImageObject", url: org.image, width: 1920, height: 960 },
 };
 export function homeJsonLd() {
   return { "@context": "https://schema.org", "@graph": [org, website, {
@@ -37,7 +37,7 @@ export function homeJsonLd() {
 
 export function inuJsonLd() {
   return { "@context": "https://schema.org", "@graph": [org, website, {
-    ...webPage, name: inuTitle + " | 930스튜디오", "@id": page + "#webpage", url: page,
+    ...webPage, primaryImageOfPage: { "@type": "ImageObject", url: site + "media/inu/cover.jpg", width: 1600, height: 900 }, name: inuTitle + " | 930스튜디오", "@id": page + "#webpage", url: page,
     description: inuSummary, breadcrumb: { "@id": page + "#breadcrumb" },
     mainEntity: { "@id": page + "#series" },
   }, {
