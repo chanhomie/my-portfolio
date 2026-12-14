@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, X, Images, ArrowLeft, ArrowRight } from "lucide-react";
 import { episodes, inuPath } from "./episodes";
-import { films, studioLinks, youtubeLink } from "./films";
+import { films, studioLinks, youtubeLink, lazyStills } from "./films";
 import { Header, FooterSection, external } from "./Site";
 
-import bottomLazy16 from "./assets/bottom-lazy-16.webp";
-import bottomLazy26 from "./assets/bottom-lazy-26.webp";
-import bottomLazy35 from "./assets/bottom-lazy-35.webp";
+import bottomUrhey from "./assets/bottom-urhey.webp";
 import clientGyeonggiLogo from "./assets/client-gyeonggi-lifelong-learning-center-logo.png";
 import clientHwaseongLogo from "./assets/client-hwaseong-special-city-logo.png";
 import clientKobacoLogo from "./assets/client-kobaco-logo.png";
@@ -33,9 +31,7 @@ function still(src: string, alt: string, width = 1280, height = 720): Still {
 const shots = {
   dog: still(thumbnail5, "아이누 영상에서 거실 방석에 앉아 있는 반려견"),
   city: still(thumbnail6, "화성특례시 홍보영상에서 헤드폰을 쓴 출연자"),
-  razor: still(bottomLazy35, "레이지 소사이어티 광고에서 면도 후 피부를 확인하는 모델"),
-  shave: still(bottomLazy26, "면도기를 사용하는 모델의 클로즈업"),
-  gel: still(bottomLazy16, "시카 셰이빙 젤 제품 클로즈업"),
+  cream: still(bottomUrhey, "베이지색 배경의 어헤이 매트릭실 3000 볼륨 리프팅 크림"),
   bed: still("/media/ai/coway-berex-spec.jpg", "구름 위 모션베드에 누운 모델을 그린 BEREX 개인 작업"),
   pool: still("/media/ai/g-shortform-ep01.jpg", "수영장에서 튜브를 잡은 AI 다람쥐 캐릭터", 720, 1280),
 };
@@ -88,15 +84,15 @@ const inu: Project = {
 };
 const lazy: Project = {
   title: "Lazy Society", kind: "레이지 소사이어티 · 제품 광고", tags: ["브랜드 필름"],
-  cover: [shots.razor], gallery: [shots.razor, shots.shave, shots.gel], alternate: shots.shave,
+  cover: [lazyStills[0]], gallery: lazyStills, alternate: lazyStills[1], url: films.lazy.path,
 };
 export const projects: Project[] = [
   inu, lazy,
   {
-    title: "WWOC — Run Trip", kind: "양양 런트립 · 스포츠", tags: ["스포츠"],
-    cover: [still("/media/films/run.jpg","양양 해변에서 달리기를 준비하는 지니 코치",396,167)],
-    alternate: still("/media/films/sea.jpg","하늘에서 본 양양 해안선",400,167),
-    url: films.wwoc.path,
+    title: "5FIVEX — Track Day", kind: "트랙데이 · 모터스포츠", tags: ["스포츠"],
+    cover: [still("/media/films/race.jpg","트랙에서 코너를 도는 노란색 경주차",372,168)],
+    alternate: still("/media/films/race2.jpg","연기를 일으키는 두 대의 경주차",404,168),
+    url: films.track.path,
   },
   tent,
   {
@@ -104,10 +100,8 @@ export const projects: Project[] = [
     cover: [shots.dog], url: films.inuBrand.path,
   },
   {
-    title: "5FIVEX — Track Day", kind: "트랙데이 · 모터스포츠", tags: ["스포츠"],
-    cover: [still("/media/films/race.jpg","트랙에서 코너를 도는 노란색 경주차",372,168)],
-    alternate: still("/media/films/race2.jpg","연기를 일으키는 두 대의 경주차",404,168),
-    url: films.track.path,
+    title: "URHEY", kind: "어헤이 · 뷰티 제품 광고", tags: ["브랜드 필름"],
+    cover: [shots.cream],
   },
   {
     title: "공공기관 AI 캐릭터 시리즈", kind: "캐릭터 2종 · 20편 중 6편 공개", tags: ["공공기관","AI 영상"],
@@ -134,7 +128,7 @@ const features: Feature[] = [
   { project: inu, first: "INU", last: "Series", meta: "아이누  /  숏드라마 5부작", action: "전편 보기",
     poster: "/media/inu/cover.jpg", video: "/media/inu/reel.mp4" },
   { project: lazy, first: "Lazy", last: "Society", meta: "Lazy Society  /  Commercial", action: "스틸컷 보기",
-    poster: shots.razor.src },
+    poster: films.lazy.poster },
 ];
 
 type OpenGallery = (p: Project) => void;

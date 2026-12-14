@@ -19,7 +19,7 @@ function head(record) {
   return `<title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${url}" />
-    <meta property="og:type" content="video.other" />
+    <meta property="og:type" content="${record.film?.stills ? "website" : "video.other"}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
@@ -37,7 +37,7 @@ const pages = [
   {
     page: "home",
     file: "dist/index.html",
-    mustInclude: ["Salt", "Save Us", "5FIVEX", "WWOC", "아이누 브랜드 숏드라마", "공공기관 AI 캐릭터 시리즈", "제작 분야별 대표작", "공공기관 홍보영상", "265-21-02406"],
+    mustInclude: ["Salt", "Save Us", "5FIVEX 트랙데이", "URHEY", "아이누 브랜드 숏드라마", "공공기관 AI 캐릭터 시리즈", "제작 분야별 대표작", "공공기관 홍보영상", "265-21-02406"],
     jsonLd: homeJsonLd,
   },
   {
@@ -54,7 +54,7 @@ const pages = [
   },
   ...details.map(detail => ({
     page: detail.path, file: "dist" + detail.path + "index.html",
-    mustInclude: [detail.description, detail.video?.src ?? detail.film.youtube, "930스튜디오"],
+    mustInclude: [detail.description, detail.video?.src ?? detail.film.youtube ?? detail.film.poster, "930스튜디오"],
     jsonLd: () => detailJsonLd(detail), detail,
   })),
 ];

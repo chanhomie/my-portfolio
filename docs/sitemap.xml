@@ -20,12 +20,11 @@
     <image:image><image:loc>https://930studio.co.kr/media/inu/ep03.jpg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/media/inu/ep04.jpg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-26-B5h88QjV.webp</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/films/run.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/films/sea.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/media/films/sun.jpg</image:loc></image:image>
-    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-5-MS-EerGq.jpeg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/media/films/race.jpg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/media/films/race2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/films/sun.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-5-MS-EerGq.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-urhey-BI3f6fxd.webp</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep01.jpg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/media/ai/g-daily-ep10.jpg</image:loc></image:image>
     <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep04.jpg</image:loc></image:image>
@@ -42,9 +41,11 @@
     <image:image><image:loc>https://930studio.co.kr/media/films/gathering.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://930studio.co.kr/work/wwoc/</loc>
+    <loc>https://930studio.co.kr/work/lazy-society/</loc>
     <lastmod>2026-12-14</lastmod>
-    <image:image><image:loc>https://930studio.co.kr/media/films/run.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-35-0iHxkNbb.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-26-B5h88QjV.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-16-BAV8fUYs.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://930studio.co.kr/work/5fivex/</loc>

@@ -11,15 +11,19 @@ function FilmView({film}: {film: Film}) {
     <>
       <div className="detail-top">
         <WorkLink/>
-        <a className="outbound" href={youtubeLink(film)} {...external}>YouTube에서 보기 <ArrowUpRight size={18}/></a>
+        {"youtube" in film && <a className="outbound" href={youtubeLink(film)} {...external}>YouTube에서 보기 <ArrowUpRight size={18}/></a>}
       </div>
       <h1 className="film-title">{film.name}</h1>
       <div className="detail-label">{film.brand} &nbsp; / &nbsp; {film.type} &nbsp; / &nbsp; {film.note}</div>
-      <div className="cinema-player">
+      {"stills" in film ? (
+        <div className="film-stills">
+          {film.stills.map(shot => <img key={shot.src} {...shot} />)}
+        </div>
+      ) : <div className="cinema-player">
         <iframe src={"https://www.youtube-nocookie.com/embed/" + film.youtube + "?rel=0"}
           title={film.title} allow="encrypted-media; picture-in-picture; fullscreen"
           referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
-      </div>
+      </div>}
       <div className="credits">
         <div><span>Production</span><strong>930스튜디오</strong></div>
         <p>{film.description}</p>

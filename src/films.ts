@@ -1,6 +1,16 @@
 import { inuPath } from "./episodes";
 import inuImage from "./assets/thumbnail-5.jpeg";
 
+import model from "./assets/bottom-lazy-35.webp";
+import shaving from "./assets/bottom-lazy-26.webp";
+import gel from "./assets/bottom-lazy-16.webp";
+
+export const lazyStills = [
+  { src: model, alt: "레이지 소사이어티 광고에서 면도 후 거울을 보며 턱을 만지는 모델" },
+  { src: shaving, alt: "면도기를 쥔 손과 모델의 얼굴을 위에서 촬영한 장면" },
+  { src: gel, alt: "푸른 타일을 배경으로 한 시카 셰이빙 젤 2.3 제품 클로즈업" },
+].map(shot => ({...shot, width:1280, height:720}));
+
 export const films = {
   tentseoul: {
     path: "/work/tentseoul/", brand: "텐트서울", name: "Salt Save Us", type: "브랜드 필름",
@@ -9,12 +19,12 @@ export const films = {
     youtube: "Pa-B1nnyLiw", poster: "/media/films/gathering.jpg", width: 1920, height: 960,
     alt: "소금단지가 놓인 테이블에 모인 친구들", note: "60초", next: "inuBrand",
   },
-  wwoc: {
-    path: "/work/wwoc/", brand: "WWOC", name: "Run Trip", type: "스포츠 영상",
-    title: "WWOC 양양 런트립 · 러닝 영상",
-    description: "지니 코치와 함께한 WWOC 양양 런트립. 해안선을 따라 달리는 러너의 움직임과 위에서 내려다본 양양 바다를 한 편에 담았습니다.",
-    youtube: "Tke62smZK34", poster: "/media/films/run.jpg", width: 396, height: 167,
-    alt: "양양 해변에서 러닝을 준비하는 지니 코치", note: "강원 양양", next: "track",
+  lazy: {
+    path: "/work/lazy-society/", brand: "레이지 소사이어티", name: "Lazy Society", type: "제품 광고",
+    title: "레이지 소사이어티 제품 광고 · 시카 셰이빙 젤",
+    description: "레이지 소사이어티의 시카 셰이빙 젤 2.3 광고. 푸른 타일 앞의 제품과 면도하는 손, 거울을 보며 턱을 만지는 모델을 클로즈업으로 담았습니다.",
+    stills: lazyStills, poster: lazyStills[0].src, width: 1280, height: 720,
+    alt: lazyStills[0].alt, note: "스틸 3컷", next: "track",
   },
   track: {
     path: "/work/5fivex/", brand: "5FIVEX", name: "Track Day", type: "모터스포츠 영상",
@@ -33,10 +43,10 @@ export const films = {
 } as const;
 
 export type Film = typeof films[keyof typeof films];
-export const youtubeLink = (film: Film) => "https://www.youtube.com/watch?v=" + film.youtube;
+export const youtubeLink = (film: Extract<Film, {youtube: string}>) => "https://www.youtube.com/watch?v=" + film.youtube;
 export const studioLinks = [
   { service: "브랜드 필름", name: "텐트서울", path: films.tentseoul.path },
   { service: "브랜드 숏드라마", name: "아이누 5부작", path: inuPath },
-  { service: "스포츠 영상", name: "WWOC 양양 런트립", path: films.wwoc.path },
+  { service: "스포츠 영상", name: "5FIVEX 트랙데이", path: films.track.path },
   { service: "공공기관 홍보영상", name: "AI 캐릭터 시리즈 20편", path: "/ai-video/#works" },
 ];

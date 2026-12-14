@@ -81,7 +81,10 @@ export function detailJsonLd(detail: Detail) {
   const main = detail.video ? videoObject(detail.video) : {
     "@type": "CreativeWork", "@id": url + "#film", url,
     name: detail.film.title, genre: detail.film.type, description: detail.description,
-    image, sameAs: youtubeLink(detail.film), creator: { "@id": orgId },
+    creator: { "@id": orgId },
+    ...("youtube" in detail.film ? { image, sameAs: youtubeLink(detail.film) } : {
+      image: detail.film.stills.map(shot => ({ "@type": "ImageObject", url: new URL(shot.src,site).href, caption: shot.alt })),
+    }),
     mainEntityOfPage: { "@id": url + "#webpage" },
   };
   return { "@context": "https://schema.org", "@graph": [org, website, {

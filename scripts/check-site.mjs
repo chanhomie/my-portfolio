@@ -47,6 +47,7 @@ for (const [path, date] of Object.entries(dates)) {
   descriptions.add(desc);
   assert(!html.includes("<!-- detail-head -->") && !html.includes("<!-- page-jsonld -->"));
   assert(!/윤찬호 감독이 이끄는|만들었고요|윤찬호 감독의 영상 제작사/.test(html));
+  assert(!/wwoc|런트립|Tke62smZK34|films\/(run|sea)\.jpg/i.test(html), url);
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, url);
   assert(html.includes(`rel="canonical" href="${url}"`));
@@ -64,6 +65,11 @@ for (const [path, date] of Object.entries(dates)) {
   if (path === "/") {
     const items = graph.find(x => x["@type"] === "ItemList").itemListElement;
     assert.equal(items.length, 9);
+    assert.equal(new Set(items.map(({item}) => item.url)).size, items.length);
+    const services = graph.find(x => x["@type"] === "Organization").hasOfferCatalog.itemListElement;
+    const sportsUrl = services.find(o => o.itemOffered.name === "스포츠 영상").itemOffered.url;
+    assert.equal(sportsUrl, origin + "/work/5fivex/");
+    assert(html.split('id="services"')[1].includes('href="/work/5fivex/"'));
     for (const {item} of items) {
       assert(text.includes(item.name), item.name);
       checkLink(item.url, url);
@@ -74,7 +80,11 @@ for (const [path, date] of Object.entries(dates)) {
   if (detail) {
     assert(text.includes(detail.description));
     assert.equal(title, detail.title);
-    if (detail.film) {
+    if (detail.film?.stills) {
+      assert(!html.includes("<iframe"));
+      assert(html.includes('property="og:type" content="website"'));
+      for (const shot of detail.film.stills) assert(html.includes('src="' + shot.src + '"') && html.includes(shot.alt));
+    } else if (detail.film) {
       assert(html.includes("https://www.youtube-nocookie.com/embed/" + detail.film.youtube + "?rel=0"));
       assert(html.includes('href="https://www.youtube.com/watch?v=' + detail.film.youtube + '"'));
     } else {
@@ -136,7 +146,9 @@ for (const [path, date] of Object.entries(dates)) {
   console.log(`${url} H1 1 · images ${stills.size} · videos ${videos.length} · FAQ ${faq.length}`);
 }
 assert.equal(watchSet.size, details.filter(d => d.video).length);
-assert(!read("dist/llms.txt").includes("감독이 이끄는"));
+assert(!/감독이 이끄는|wwoc|런트립/i.test(read("dist/llms.txt")));
+assert(read("dist/work/wwoc/index.html").includes('http-equiv="refresh" content="0;url=/work/5fivex/"'));
+assert(!Object.keys(dates).includes("/work/wwoc/"));
 for (const crawler of ["Googlebot", "Yeti", "OAI-SearchBot", "ChatGPT-User"]) {
   assert(read("dist/robots.txt").includes("User-agent: " + crawler + "\nAllow: /"), crawler);
 }
