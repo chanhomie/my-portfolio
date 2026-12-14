@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "build": "npm run build:pages && node scripts/check-site.mjs",
+    "build:docs": "npm run build && node scripts/sync-docs.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "build:pages": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "sitemap": "npm run build:pages && node scripts/check-site.mjs --update-sitemap"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",

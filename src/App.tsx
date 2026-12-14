@@ -3,22 +3,20 @@ import {
   useScroll,
   useTransform,
   type MotionStyle,
-  type MotionValue,
 } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Mail, Play } from "lucide-react";
 import {
   useEffect,
   useMemo,
   useRef,
-  useState,
   type CSSProperties,
   type ReactNode,
 } from "react";
 
-import bottomLazy16 from "./assets/bottom-lazy-16.png";
-import bottomLazy26 from "./assets/bottom-lazy-26.png";
-import bottomLazy35 from "./assets/bottom-lazy-35.png";
-import bottomUrhey from "./assets/bottom-urhey.png";
+import bottomLazy16 from "./assets/bottom-lazy-16.webp";
+import bottomLazy26 from "./assets/bottom-lazy-26.webp";
+import bottomLazy35 from "./assets/bottom-lazy-35.webp";
+import bottomUrhey from "./assets/bottom-urhey.webp";
 import clientGyeonggiLogo from "./assets/client-gyeonggi-lifelong-learning-center-logo.png";
 import clientHwaseongLogo from "./assets/client-hwaseong-special-city-logo.png";
 import clientKobacoLogo from "./assets/client-kobaco-logo.png";
@@ -28,30 +26,46 @@ import clientSiheungIndustryLogo from "./assets/client-siheung-industry-promotio
 import clientUnarokLogo from "./assets/client-unarok-logo.png";
 import clientUrheyLogo from "./assets/client-urhey-logo.png";
 import clientXtronLogo from "./assets/client-xtron-logo.png";
-import heroCamera from "./assets/hero-camera-transparent.png";
+import heroCamera from "./assets/hero-camera-transparent.webp";
 import thumbnail5 from "./assets/thumbnail-5.jpeg";
 import thumbnail6 from "./assets/thumbnail-6.jpeg";
 import thumbnail7Cropped from "./assets/thumbnail-7-cropped.jpeg";
 import thumbnail8Cropped from "./assets/thumbnail-8-cropped.jpeg";
 import thumbnail9 from "./assets/thumbnail-9.jpeg";
-import workBrand01 from "./assets/work-brand-01.png";
-import workBrand02 from "./assets/work-brand-02.png";
-import workBrand03 from "./assets/work-brand-03.png";
-import workChannel01 from "./assets/work-channel-01.png";
-import workChannel02 from "./assets/work-channel-02.png";
-import workChannel03 from "./assets/work-channel-03.png";
-import workPublic01 from "./assets/work-public-01.png";
-import workPublic02 from "./assets/work-public-02.png";
 
 const contactHref = "mailto:info@930studio.co.kr";
-const kakaoHref = "";
 const studioUrl = "https://930studio.co.kr";
+const youtubeUrl = "https://www.youtube.com/@930Studio";
+const aiVideoPath = "/ai-video/";
 
-type MarqueeImage = {
+type Still = {
   src: string;
-  width?: number;
-  height?: number;
-  cropLetterbox?: boolean;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+function still(src: string, alt: string, width = 1280, height = 720): Still {
+  return { src, alt, width, height };
+}
+
+const shots = {
+  dog: still(thumbnail5, "아이누 영상에서 거실 방석에 앉아 있는 반려견"),
+  city: still(thumbnail6, "화성특례시 홍보영상에서 헤드폰을 쓴 출연자"),
+  interview: still(thumbnail7Cropped, "자료 보관실에서 진행한 인터뷰", 480, 204),
+  coast: still(thumbnail8Cropped, "바위 해안을 배경으로 한 선글라스 모델", 480, 204),
+  salt: still(thumbnail9, "창가에서 SALT SAVE US 제품을 바라보는 모델"),
+  razor: still(bottomLazy35, "레이지 소사이어티 광고에서 면도 후 피부를 확인하는 모델"),
+  shave: still(bottomLazy26, "면도기를 사용하는 모델의 클로즈업"),
+  gel: still(bottomLazy16, "시카 셰이빙 젤 제품 클로즈업"),
+  urhey: still(bottomUrhey, "베이지색 배경의 어헤이 헤어 제품"),
+  office: still("/media/work/public-main.jpg", "검단구청 앞에서 웃으며 구청을 소개하는 리포터", 1600, 720),
+  health: still("/media/work/public-sub.jpg", "검단구보건소를 소개하는 리포터", 1200, 540),
+  party: still("/media/work/brand-main.jpg", "텐트서울 SALT SAVE US 제품을 중심으로 친구들이 건배하는 장면", 1600, 800),
+  channel: still("/media/work/channel-sub.jpg", "카페에서 카메라를 보며 전시 이야기를 나누는 출연자", 1280, 576),
+  bed: still("/media/ai/coway-berex-spec.jpg", "구름 위 모션베드에 누운 모델을 그린 BEREX 개인 작업"),
+  pool: still("/media/ai/g-shortform-ep01.jpg", "수영장에서 튜브를 잡은 AI 다람쥐 캐릭터", 720, 1280),
+  dinner: still("/media/ai/g-daily-ep02.jpg", "퇴근 후 회식 장소에 도착한 일러스트 캐릭터", 720, 1280),
 };
 
 type ClientLogo = {
@@ -60,20 +74,8 @@ type ClientLogo = {
   theme?: "light" | "dark";
 };
 
-const topMarqueeImages: MarqueeImage[] = [
-  { src: thumbnail6, width: 1280, height: 720 },
-  { src: thumbnail7Cropped, width: 480, height: 204, cropLetterbox: true },
-  { src: thumbnail8Cropped, width: 480, height: 204, cropLetterbox: true },
-  { src: thumbnail9, width: 1280, height: 720 },
-  { src: thumbnail5, width: 1280, height: 720 },
-];
-
-const bottomMarqueeImages: MarqueeImage[] = [
-  { src: bottomLazy35, width: 1280, height: 720 },
-  { src: bottomLazy26, width: 1280, height: 720 },
-  { src: bottomLazy16, width: 1280, height: 720 },
-  { src: bottomUrhey, width: 1280, height: 720 },
-];
+const topMarqueeImages = [shots.city, shots.interview, shots.coast, shots.salt, shots.dog];
+const bottomMarqueeImages = [shots.razor, shots.shave, shots.gel, shots.urhey];
 
 const clientLogoRows: ClientLogo[][] = [
   [
@@ -157,26 +159,49 @@ const services = [
     description:
       "실제 촬영과 편집을 맡는 제작자가 담당자로 직접 소통해 빠른 대응, 유연한 맞춤 기획, 신속한 납품을 만듭니다.",
   },
+  {
+    number: "06",
+    name: "AI Video",
+    description:
+      "Kling·Seedance로 만든 AI 영상에 실사 촬영과 합성을 더하고, ElevenLabs 보이스와 Magnific 업스케일로 마무리해 홍보·광고 영상을 제작합니다.",
+    href: aiVideoPath,
+    linkLabel: "AI 영상 작업 보기",
+  },
 ];
 
-const projects = [
+const projects: {
+  number: string;
+  name: string;
+  category: string;
+  images: [Still, Still, Still];
+  href?: string;
+  mixed?: boolean; // 가로 스틸 1장(images[0]) + 세로 스틸들을 같은 높이로 나란히
+}[] = [
   {
     number: "01",
     name: "Public Communication",
     category: "Government",
-    images: [thumbnail7Cropped, workPublic02, workPublic01],
+    images: [shots.interview, shots.health, shots.office],
   },
   {
     number: "02",
     name: "Brand Focus Stories",
     category: "Branded",
-    images: [bottomUrhey, thumbnail9, workBrand01],
+    images: [shots.urhey, shots.salt, shots.party],
   },
   {
     number: "03",
     name: "Channel Momentum",
     category: "YouTube",
-    images: [workChannel02, thumbnail5, thumbnail6],
+    images: [shots.dog, shots.city, shots.channel],
+  },
+  {
+    number: "04",
+    name: "AI Visual Stories",
+    category: "AI",
+    images: [shots.bed, shots.pool, shots.dinner],
+    href: aiVideoPath,
+    mixed: true,
   },
 ];
 
@@ -211,7 +236,7 @@ function FadeIn({
   return (
     <MotionComponent
       id={id}
-      className={className}
+      className={`reveal ${className ?? ""}`}
       style={style}
       initial={{ opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -247,7 +272,7 @@ function Magnet({
     let frame = 0;
     const element = ref.current;
 
-    if (!element || window.matchMedia("(pointer: coarse)").matches) {
+    if (!element || window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
       return undefined;
     }
 
@@ -310,15 +335,13 @@ function Magnet({
 }
 
 type ContactButtonProps = {
-  disabled?: boolean;
-  href?: string;
+  href: string;
   icon: ReactNode;
   label: string;
-  variant: "email" | "kakao";
+  variant: "email" | "work";
 };
 
 function ContactButton({
-  disabled = false,
   href,
   icon,
   label,
@@ -345,20 +368,6 @@ function ContactButton({
     </>
   );
 
-  if (disabled || !href) {
-    return (
-      <button
-        aria-label={`${label} link coming soon`}
-        className={`${baseClass} ${variantClass} cursor-default opacity-95`}
-        disabled
-        title="카카오톡 링크 준비 중"
-        type="button"
-      >
-        {content}
-      </button>
-    );
-  }
-
   return (
     <a
       className={`${baseClass} ${variantClass}`}
@@ -381,7 +390,7 @@ function ContactButton({
   );
 }
 
-function ContactButtons({ className = "" }: { className?: string }) {
+function ContactButtons({ className = "", showWork = false }: { className?: string; showWork?: boolean }) {
   return (
     <div className={`flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3 ${className}`}>
       <ContactButton
@@ -390,102 +399,35 @@ function ContactButtons({ className = "" }: { className?: string }) {
         label="CONTACT E-mail"
         variant="email"
       />
-      <ContactButton
-        disabled={!kakaoHref}
-        href={kakaoHref}
-        icon={<MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />}
-        label="CONTACT KAKAO"
-        variant="kakao"
-      />
+      {showWork && (
+        <ContactButton
+          href={aiVideoPath}
+          icon={<Play className="h-4 w-4 fill-current" />}
+          label="AI 영상 보기"
+          variant="work"
+        />
+      )}
     </div>
   );
 }
 
-function LiveProjectButton() {
+function LiveProjectButton({ href = youtubeUrl }: { href?: string }) {
+  const external = href.startsWith("http");
+
   return (
     <a
-      href={studioUrl}
-      rel="noreferrer"
-      target="_blank"
+      href={href}
+      aria-label={external ? "930스튜디오 유튜브 채널에서 작업 보기" : "AI 영상 제작 사례 보기"}
+      rel={external ? "noreferrer" : undefined}
+      target={external ? "_blank" : undefined}
       className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#D7E2EA] px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition duration-200 hover:bg-[#D7E2EA]/10 sm:px-10 sm:py-3.5 sm:text-base"
     >
-      <span>View Work</span>
+      <span>{external ? "YouTube" : "AI 영상 7편 보기"}</span>
       <ExternalLink
         aria-hidden="true"
         className="h-4 w-4 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
     </a>
-  );
-}
-
-function AnimatedText({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.8", "end 0.2"],
-  });
-  const words = text.split(" ");
-  let characterIndex = 0;
-
-  return (
-    <p
-      ref={ref}
-      aria-label={text}
-      className="max-w-[680px] break-keep px-2 text-center text-[clamp(1rem,1.8vw,1.3rem)] font-medium leading-relaxed text-[#D7E2EA]"
-    >
-      {words.map((word, wordIndex) => {
-        const characters = Array.from(word);
-
-        return (
-          <span
-            className="inline-block whitespace-nowrap"
-            key={`${word}-${wordIndex}`}
-            style={wordIndex < words.length - 1 ? { marginRight: "0.25em" } : undefined}
-          >
-            {characters.map((character) => {
-              const index = characterIndex;
-              characterIndex += 1;
-
-              return (
-                <AnimatedCharacter
-                  character={character}
-                  index={index}
-                  key={`${character}-${index}`}
-                  progress={scrollYProgress}
-                  total={text.length}
-                />
-              );
-            })}
-          </span>
-        );
-      })}
-    </p>
-  );
-}
-
-function AnimatedCharacter({
-  character,
-  index,
-  total,
-  progress,
-}: {
-  character: string;
-  index: number;
-  total: number;
-  progress: MotionValue<number>;
-}) {
-  const start = index / total;
-  const end = Math.min(1, start + 0.12);
-  const opacity = useTransform(progress, [start, end], [0.2, 1]);
-  const glyph = character === " " ? "\u00A0" : character;
-
-  return (
-    <span aria-hidden="true" className="relative inline-block">
-      <span className="opacity-0">{glyph}</span>
-      <motion.span className="absolute inset-0" style={{ opacity }}>
-        {glyph}
-      </motion.span>
-    </span>
   );
 }
 
@@ -498,7 +440,7 @@ function HeroSection() {
   ];
 
   return (
-    <section className="relative flex h-screen min-h-[640px] flex-col overflow-visible bg-transparent">
+    <section className="relative flex h-[100svh] min-h-[640px] flex-col overflow-visible bg-transparent">
       <FadeIn
         as="nav"
         className="relative z-30 flex justify-between px-6 pt-6 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] md:px-10 md:pt-8 md:text-lg lg:text-[1.4rem]"
@@ -518,13 +460,13 @@ function HeroSection() {
 
       <div className="relative z-0 mt-6 w-full overflow-hidden sm:mt-4 md:-mt-5">
         <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading w-full whitespace-nowrap text-center text-[12vw] font-black uppercase leading-none tracking-tight sm:text-left sm:text-[13vw] md:text-[14vw] lg:text-[15.5vw]">
+          <h1 className="hero-heading w-full whitespace-nowrap text-center text-[15vw] font-black uppercase leading-none tracking-tight sm:text-[15.5vw]">
             930Studio
           </h1>
         </FadeIn>
       </div>
 
-      <div className="isolate absolute left-1/2 top-1/2 z-10 w-[420px] -translate-x-1/2 -translate-y-1/2 sm:bottom-[-4%] sm:top-auto sm:w-[570px] sm:translate-y-0 md:w-[700px] lg:w-[820px]">
+      <div className="hero-camera isolate absolute left-1/2 top-1/2 z-10 w-[min(110vw,420px)] -translate-x-1/2 -translate-y-1/2 sm:top-[57%] sm:w-[min(78vw,70svh,820px)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[72%] w-[112%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,87,184,0.34)_0%,rgba(88,201,245,0.18)_32%,rgba(242,95,58,0.16)_54%,transparent_76%)] blur-3xl sm:h-[78%] sm:w-[118%]"
@@ -537,23 +479,30 @@ function HeroSection() {
             strength={10}
           >
             <img
-              alt="Floating cinema camera for 930studio"
+              loading="eager"
+              alt="930스튜디오 영상 제작을 상징하는 시네마 카메라"
               className="w-full select-none object-contain drop-shadow-[0_36px_95px_rgba(0,87,184,0.42)]"
               draggable="false"
+              height={992}
               src={heroCamera}
+              width={1586}
             />
           </Magnet>
         </FadeIn>
       </div>
 
-      <div className="relative z-20 mt-auto flex flex-col items-center justify-end gap-5 px-6 pb-7 text-center sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:pb-8 sm:text-left md:px-10 md:pb-10">
+      <div className="relative z-20 mt-auto flex flex-col items-center justify-end gap-5 px-6 pb-7 text-center lg:flex-row lg:items-end lg:justify-between lg:gap-8 sm:pb-8 lg:text-left md:px-10 md:pb-10">
         <FadeIn delay={0.35} y={20}>
-          <p className="max-w-[170px] break-keep whitespace-nowrap text-[clamp(0.72rem,1.25vw,1.35rem)] font-normal uppercase leading-snug tracking-wide text-[#D7E2EA]/85 sm:max-w-[360px] md:max-w-[460px]">
+          <p className="max-w-[270px] break-keep text-[clamp(0.72rem,1.25vw,1.35rem)] font-normal uppercase leading-snug tracking-wide text-[#D7E2EA]/85 sm:max-w-[360px] md:max-w-[460px]">
             필요한 메시지를 결과로 만듭니다.
+          </p>
+          <p className="mt-2 break-keep text-xs font-normal leading-relaxed text-[#D7E2EA] md:text-sm">
+            수원 영상 제작사 930스튜디오<br />
+            공공기관 홍보영상 · 브랜드 필름 · AI 영상
           </p>
         </FadeIn>
         <FadeIn className="w-full max-w-[360px] sm:w-auto sm:max-w-none" delay={0.5} y={20}>
-          <ContactButtons />
+          <ContactButtons showWork />
         </FadeIn>
       </div>
     </section>
@@ -561,96 +510,30 @@ function HeroSection() {
 }
 
 function MarqueeSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [offset, setOffset] = useState(0);
-
-  useEffect(() => {
-    const updateOffset = () => {
-      if (!sectionRef.current) {
-        return;
-      }
-
-      const sectionTop =
-        sectionRef.current.getBoundingClientRect().top + window.scrollY;
-      setOffset((window.scrollY - sectionTop + window.innerHeight) * 0.3);
-    };
-
-    updateOffset();
-    window.addEventListener("scroll", updateOffset, { passive: true });
-    window.addEventListener("resize", updateOffset);
-
-    return () => {
-      window.removeEventListener("scroll", updateOffset);
-      window.removeEventListener("resize", updateOffset);
-    };
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-x-clip bg-transparent pb-10 pt-24 sm:pt-32 md:pt-40"
-    >
-      <div className="relative z-10">
-        <MarqueeRow
-          images={topMarqueeImages}
-          preserveRatio
-          transform={`translate3d(${offset - 200}px, 0, 0)`}
-        />
-        <MarqueeRow
-          images={bottomMarqueeImages}
-          preserveRatio
-          transform={`translate3d(${-(offset - 200)}px, 0, 0)`}
-        />
-      </div>
+    <section aria-label="제작 영상 스틸" className="relative overflow-x-clip pb-10 pt-24 sm:pt-32 md:pt-40">
+      {[topMarqueeImages, bottomMarqueeImages].map((images, row) => (
+        <div key={row} className="film-strip mb-2 last:mb-0 sm:mb-3" tabIndex={0}>
+          {[0, 1].map((copy) => (
+            <div key={copy} aria-hidden={copy === 1} className="film-loop flex shrink-0 gap-2 pr-2 sm:gap-3 sm:pr-3">
+              {images.map((image) => (
+                <img
+                  key={image.src}
+                  alt={copy === 0 ? image.alt : ""}
+                  className="h-auto w-[max(210px,25vw)] max-w-none flex-none rounded-xl bg-black object-cover sm:rounded-2xl"
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                  src={image.src}
+                  style={{ aspectRatio: "16 / 9" }}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
     </section>
-  );
-}
-
-function MarqueeRow({
-  images,
-  preserveRatio = false,
-  transform,
-}: {
-  images: MarqueeImage[];
-  preserveRatio?: boolean;
-  transform: string;
-}) {
-  const tripledImages = [...images, ...images, ...images];
-
-  return (
-    <div
-      className="mb-2 flex gap-2 last:mb-0 sm:mb-3 sm:gap-3"
-      style={{ transform, willChange: "transform" }}
-    >
-      {tripledImages.map((image, index) => {
-        const ratioStyle =
-          preserveRatio && image.cropLetterbox
-            ? { aspectRatio: "16 / 9" }
-            : preserveRatio && image.width && image.height
-            ? { aspectRatio: `${image.width} / ${image.height}` }
-            : undefined;
-        const ratioImageClass = image.cropLetterbox
-          ? "h-[118px] w-[210px] max-w-none flex-none rounded-xl bg-black object-cover object-center sm:h-[210px] sm:w-[373px] sm:rounded-2xl md:h-[270px] md:w-[480px]"
-          : "h-[118px] w-auto max-w-none flex-none rounded-xl bg-black object-contain sm:h-[210px] sm:rounded-2xl md:h-[270px]";
-
-        return (
-          <img
-            alt=""
-            className={
-              preserveRatio
-                ? ratioImageClass
-                : "h-[270px] min-w-[420px] rounded-2xl object-cover"
-            }
-            height={image.height}
-            key={`${image.src}-${index}`}
-            loading="lazy"
-            src={image.src}
-            style={ratioStyle}
-            width={image.width}
-          />
-        );
-      })}
-    </div>
   );
 }
 
@@ -691,97 +574,41 @@ function AboutSection() {
               About 930
             </h2>
           </FadeIn>
-          <AnimatedText text="930스튜디오는 KOBACO에서 시작한 콘텐츠 크리에이티브 팀입니다. 기관과 기업의 메시지를 정확히 정리하고, 촬영부터 편집까지 제작자가 직접 소통하며 신뢰도 높은 결과물을 만듭니다." />
+          <FadeIn>
+            <p className="max-w-[680px] break-keep px-2 text-center text-[clamp(1rem,1.8vw,1.3rem)] font-medium leading-relaxed text-[#D7E2EA]">
+              930스튜디오는 KOBACO에서 시작한 수원 영상 제작팀입니다.
+              지자체와 공공기관의 홍보영상, 브랜드 필름과 숏폼, AI 영상을 만들고 유튜브 채널을 운영합니다.
+              기획부터 촬영과 편집까지 제작자가 직접 소통합니다.
+            </p>
+          </FadeIn>
         </div>
         <FadeIn className="mt-9 w-full max-w-[360px] sm:mt-11 sm:max-w-none md:mt-12" delay={0.25} y={20}>
-          <ContactButtons />
+          <ContactButtons showWork />
         </FadeIn>
       </div>
     </section>
   );
 }
 
-function ClientLogoMarqueeSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [offset, setOffset] = useState(0);
-
-  useEffect(() => {
-    const updateOffset = () => {
-      if (!sectionRef.current) {
-        return;
-      }
-
-      const sectionTop =
-        sectionRef.current.getBoundingClientRect().top + window.scrollY;
-      setOffset((window.scrollY - sectionTop + window.innerHeight) * 0.3);
-    };
-
-    updateOffset();
-    window.addEventListener("scroll", updateOffset, { passive: true });
-    window.addEventListener("resize", updateOffset);
-
-    return () => {
-      window.removeEventListener("scroll", updateOffset);
-      window.removeEventListener("resize", updateOffset);
-    };
-  }, []);
-
+function ClientsSection() {
   return (
-    <section
-      id="clients"
-      ref={sectionRef}
-      className="relative overflow-x-clip bg-[#0C0C0C] pb-24 pt-4 sm:pb-28 md:pb-36"
-    >
-      <FadeIn className="px-5 pb-10 text-center sm:px-8 md:px-10" y={24}>
-        <p className="text-sm font-medium uppercase tracking-[0.45em] text-[#FFD400]">
-          Partner Clients
-        </p>
+    <section id="clients" className="relative bg-[#0C0C0C] px-5 pb-24 pt-4 sm:px-8 sm:pb-28 md:px-10 md:pb-36">
+      <FadeIn className="pb-10 text-center" y={24}>
+        <h2 className="text-sm font-medium uppercase tracking-[0.35em] text-[#FFD400]">Partner Clients</h2>
       </FadeIn>
-
-      <ClientLogoRow
-        logos={clientLogoRows[0]}
-        transform={`translate3d(${offset - 180}px, 0, 0)`}
-      />
-      <ClientLogoRow
-        logos={clientLogoRows[1]}
-        transform={`translate3d(${-(offset - 180)}px, 0, 0)`}
-      />
+      <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-2 sm:gap-3">
+        {clientLogoRows.flat().map((logo) => (
+          <div
+            key={logo.alt}
+            className={`flex h-[78px] w-[calc(50%-4px)] items-center justify-center rounded-xl border px-3 sm:h-24 sm:w-[calc(33.333%-8px)] sm:rounded-2xl lg:h-32 lg:w-[calc(20%-10px)] lg:px-5 ${
+              logo.theme === "dark" ? "border-[#D7E2EA]/15 bg-[#111820]" : "border-white/10 bg-[#F7FAF4]"
+            }`}
+          >
+            <img alt={logo.alt} className="max-h-[42px] w-auto max-w-full object-contain lg:max-h-[68px]" loading="lazy" decoding="async" src={logo.src} />
+          </div>
+        ))}
+      </div>
     </section>
-  );
-}
-
-function ClientLogoRow({
-  logos,
-  transform,
-}: {
-  logos: ClientLogo[];
-  transform: string;
-}) {
-  const repeatedLogos = [...logos, ...logos, ...logos, ...logos];
-
-  return (
-    <div
-      className="mb-2 flex gap-2 last:mb-0 sm:mb-3 sm:gap-3"
-      style={{ transform, willChange: "transform" }}
-    >
-      {repeatedLogos.map((logo, index) => (
-        <div
-          className={`flex h-[82px] w-[178px] flex-none items-center justify-center rounded-xl border px-5 text-center shadow-[0_20px_70px_rgba(0,87,184,0.1)] backdrop-blur sm:h-[140px] sm:w-[340px] sm:rounded-2xl sm:px-9 md:h-[160px] md:w-[420px] md:px-12 ${
-            logo.theme === "dark"
-              ? "border-[#D7E2EA]/15 bg-[#111820]/85"
-              : "border-white/10 bg-[#F7FAF4]"
-          }`}
-          key={`${logo.alt}-${index}`}
-        >
-          <img
-            alt={logo.alt}
-            className="max-h-[38px] w-auto max-w-[86%] object-contain sm:max-h-[72px] md:max-h-[92px]"
-            loading="lazy"
-            src={logo.src}
-          />
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -811,6 +638,18 @@ function ServicesSection() {
                 <p className="mt-3 max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-light leading-relaxed opacity-75">
                   {service.description}
                 </p>
+                {"href" in service && service.href ? (
+                  <a
+                    className="group mt-5 inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#0C0C0C] px-5 py-2 text-xs font-medium uppercase tracking-widest transition duration-200 hover:bg-[#0C0C0C] hover:text-white sm:px-7 sm:py-2.5 sm:text-sm"
+                    href={service.href}
+                  >
+                    {service.linkLabel}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                ) : null}
               </div>
             </article>
           </FadeIn>
@@ -868,12 +707,12 @@ function ProjectCard({
   } as MotionStyle & Record<"--card-offset", string>;
 
   return (
-    <div ref={containerRef} className="h-[85vh] min-h-[620px]">
+    <div ref={containerRef} className="mb-10 last:mb-0 lg:min-h-[85vh]">
       <motion.article
-        className="sticky top-[calc(6rem+var(--card-offset))] overflow-hidden rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 text-[#D7E2EA] sm:rounded-[50px] sm:p-6 md:top-[calc(8rem+var(--card-offset))] md:rounded-[60px] md:p-8"
+        className="lg:sticky overflow-hidden rounded-[40px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 text-[#D7E2EA] sm:rounded-[50px] sm:p-6 lg:top-[calc(3rem+var(--card-offset))] md:rounded-[60px] md:p-8"
         style={cardStyle}
       >
-        <div className="mb-5 grid items-end gap-4 sm:mb-6 md:mb-8 md:grid-cols-[auto_0.8fr_1fr_auto] md:gap-6">
+        <div className="mb-5 grid items-end gap-4 sm:mb-6 md:mb-8 lg:grid-cols-[auto_0.8fr_1fr_auto] lg:gap-6">
           <span className="text-[clamp(3rem,10vw,140px)] font-black leading-[0.8] text-[#D7E2EA]">
             {project.number}
           </span>
@@ -883,30 +722,21 @@ function ProjectCard({
           <h3 className="break-keep text-[clamp(1.35rem,3.5vw,3.5rem)] font-black uppercase leading-none tracking-tight">
             {project.name}
           </h3>
-          <LiveProjectButton />
+          <LiveProjectButton href={project.href} />
         </div>
 
-        <div className="grid grid-cols-[0.4fr_0.6fr] gap-3">
-          <div className="flex flex-col gap-3">
+        <div className={project.mixed ? "still-grid still-grid-ai" : "still-grid"}>
+          {project.images.map((image) => (
             <img
-              alt={`${project.name} preview one`}
-              className="h-[clamp(130px,16vw,230px)] w-full rounded-[40px] object-cover sm:rounded-[50px] md:rounded-[60px]"
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
               loading="lazy"
-              src={project.images[0]}
+              decoding="async"
             />
-            <img
-              alt={`${project.name} preview two`}
-              className="h-[clamp(160px,22vw,340px)] w-full rounded-[40px] object-cover sm:rounded-[50px] md:rounded-[60px]"
-              loading="lazy"
-              src={project.images[1]}
-            />
-          </div>
-          <img
-            alt={`${project.name} main preview`}
-            className="h-full min-h-[calc(clamp(130px,16vw,230px)+clamp(160px,22vw,340px)+0.75rem)] w-full rounded-[40px] object-cover sm:rounded-[50px] md:rounded-[60px]"
-            loading="lazy"
-            src={project.images[2]}
-          />
+          ))}
         </div>
       </motion.article>
     </div>
@@ -914,17 +744,17 @@ function ProjectCard({
 }
 
 function FooterSection() {
-  const details = [
+  const details: [label: string, value: string, href?: string][] = [
     ["Company", "930studio"],
     ["Business No.", "265-21-02406"],
-    ["Contact", "info@930studio.co.kr"],
-    ["Homepage", "930studio.co.kr"],
-    ["YouTube", "youtube.com/@930Studio"],
+    ["Contact", "info@930studio.co.kr", contactHref],
+    ["Homepage", "930studio.co.kr", `${studioUrl}/`],
+    ["YouTube", "youtube.com/@930Studio", youtubeUrl],
   ];
 
   return (
     <footer className="bg-[#0C0C0C] px-5 pb-10 pt-16 text-[#D7E2EA] sm:px-8 md:px-10 md:pb-14 md:pt-24">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 border-t border-[#D7E2EA]/20 pt-8 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 border-t border-[#D7E2EA]/20 pt-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-sm font-medium uppercase tracking-[0.35em] text-[#FFD400]">
             Contents Creative Team
@@ -934,13 +764,26 @@ function FooterSection() {
           </h2>
         </div>
 
-        <dl className="grid gap-x-10 gap-y-4 text-sm sm:grid-cols-2 md:min-w-[520px] md:text-base">
-          {details.map(([label, value]) => (
+        <dl className="grid gap-x-10 gap-y-4 text-sm sm:grid-cols-2 lg:min-w-[520px] md:text-base">
+          {details.map(([label, value, href]) => (
             <div className="break-keep" key={label}>
               <dt className="font-medium uppercase tracking-widest text-[#D7E2EA]/45">
                 {label}
               </dt>
-              <dd className="mt-1 font-medium text-[#D7E2EA]">{value}</dd>
+              <dd className="mt-1 font-medium text-[#D7E2EA]">
+                {href ? (
+                  <a
+                    className="transition-opacity duration-200 hover:opacity-70"
+                    href={href}
+                    rel={href.startsWith("http") ? "noreferrer" : undefined}
+                    target={href.startsWith(youtubeUrl) ? "_blank" : undefined}
+                  >
+                    {value}
+                  </a>
+                ) : (
+                  value
+                )}
+              </dd>
             </div>
           ))}
         </dl>
@@ -977,7 +820,7 @@ function App() {
     <main className="min-h-screen overflow-x-clip bg-[#0C0C0C] font-kanit">
       <IntroSection />
       <AboutSection />
-      <ClientLogoMarqueeSection />
+      <ClientsSection />
       <ServicesSection />
       <ProjectsSection />
       <FooterSection />
@@ -985,4 +828,5 @@ function App() {
   );
 }
 
+export { ContactButtons, FadeIn, FooterSection, aiVideoPath, contactHref, studioUrl, youtubeUrl };
 export default App;

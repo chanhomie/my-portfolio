@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://930studio.co.kr/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/assets/hero-camera-transparent-D92-N0L8.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-6-Blb1Qz0P.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-7-cropped-CZnXhhPm.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-8-cropped-70geHZDy.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-9-C_RtPg27.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-5-MS-EerGq.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-35-0iHxkNbb.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-26-B5h88QjV.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-lazy-16-BAV8fUYs.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/assets/bottom-urhey-BI3f6fxd.webp</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/work/public-sub.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/work/public-main.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/work/brand-main.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/work/channel-sub.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/coway-berex-spec.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-daily-ep02.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-shortform-ep01.jpg</video:thumbnail_loc>
+      <video:title>공공기관 AI 캐릭터 숏폼 · EP.01 수영장·스쿠버·등대</video:title>
+      <video:description>다람쥐가 수영장에서 물놀이를 하고 스쿠버 다이빙을 즐긴 뒤 바닷가 등대를 찾습니다.</video:description>
+      <video:content_loc>https://930studio.co.kr/media/ai/g-shortform-ep01.mp4</video:content_loc>
+      <video:duration>62</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-shortform-ep04.jpg</video:thumbnail_loc>
+      <video:title>공공기관 AI 캐릭터 숏폼 · EP.04 유럽풍 마을 여행</video:title>
+      <video:description>밀짚모자를 쓴 다람쥐가 유럽풍 마을에서 사진을 찍고 곤돌라를 탑니다.</video:description>
+      <video:content_loc>https://930studio.co.kr/media/ai/g-shortform-ep04.mp4</video:content_loc>
+      <video:duration>73</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-shortform-ep06.jpg</video:thumbnail_loc>
+      <video:title>공공기관 AI 캐릭터 숏폼 · EP.06 레일바이크·짚라인·야시장</video:title>
+      <video:description>다람쥐가 호숫가에서 레일바이크와 짚라인을 타고 야시장에서 불꽃놀이를 봅니다.</video:description>
+      <video:content_loc>https://930studio.co.kr/media/ai/g-shortform-ep06.mp4</video:content_loc>
+      <video:duration>68</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-daily-ep02.jpg</video:thumbnail_loc>
+      <video:title>공공기관 AI 캐릭터 숏폼 · EP.02 퇴근 후 회식</video:title>
+      <video:description>퇴근한 직장인들이 고깃집에 모여 보낸 저녁을 짧은 애니메이션으로 담았습니다.</video:description>
+      <video:content_loc>https://930studio.co.kr/media/ai/g-daily-ep02.mp4</video:content_loc>
+      <video:duration>41</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-daily-ep08.jpg</video:thumbnail_loc>
+      <video:title>공공기관 AI 캐릭터 숏폼 · EP.08 킥보드 타는 날</video:title>
+      <video:description>공유 킥보드 한 대를 먼저 차지하려는 사람들의 달리기를 레이스처럼 연출했습니다.</video:description>
+      <video:content_loc>https://930studio.co.kr/media/ai/g-daily-ep08.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-daily-ep10.jpg</video:thumbnail_loc>
+      <video:title>공공기관 AI 캐릭터 숏폼 · EP.10 강변 야간 러닝</video:title>
+      <video:description>헤드폰을 쓰고 강변을 달리던 주인공이 가로등에 모여든 날벌레와 한바탕 소동을 벌입니다.</video:description>
+      <video:content_loc>https://930studio.co.kr/media/ai/g-daily-ep10.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://930studio.co.kr/media/ai/coway-berex-spec.jpg</video:thumbnail_loc>
+      <video:title>Coway BEREX 스마트 모션베드 AI 광고 (개인 작업)</video:title>
+      <video:description>Coway BEREX 스마트 모션베드를 소재로 한 30초 AI 광고. Coway 공식 의뢰가 아닌 930스튜디오의 개인 작업입니다.</video:description>
+      <video:content_loc>https://930studio.co.kr/media/ai/coway-berex-spec.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+</urlset>
