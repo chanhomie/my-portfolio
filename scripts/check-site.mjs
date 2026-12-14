@@ -1,14 +1,24 @@
 // Check the actual prerendered output, including every local media and card URL.
 import { readFileSync, writeFileSync, statSync } from "node:fs";
 import { resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 
 const base = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => readFileSync(resolve(base, file), "utf8");
 const origin = "https://" + read("dist/CNAME").trim();
 const dates = { "/work/inu/": "2026-12-14", "/": "2026-12-14", "/ai-video/": "2026-12-14" };
+const { details } = await import(pathToFileURL(resolve(base, "dist-ssr/entry-server.js")).href);
+const titles = new Set();
+const descriptions = new Set();
 const media = new Set();
+const watchSet = new Set();
+const collections = read("dist/index.html") + read("dist/ai-video/index.html");
+for (const detail of details) {
+  assert(!(detail.path in dates));
+  dates[detail.path] = "2026-12-14";
+  assert(collections.includes('href="' + detail.path + '"'), "No internal link to " + detail.path);
+}
 const xml = str => str.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const seconds = iso => {
   const [, minutes = 0, seconds] = /^PT(?:(\d+)M)?(\d+)S$/.exec(iso);
@@ -30,6 +40,14 @@ const sitemap = [`<?xml version="1.0" encoding="UTF-8"?>
 for (const [path, date] of Object.entries(dates)) {
   const url = origin + path;
   const html = read("dist" + path + "index.html");
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const desc = html.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1];
+  assert(title && desc && !titles.has(title) && !descriptions.has(desc), "Duplicate or missing metadata " + path);
+  titles.add(title);
+  descriptions.add(desc);
+  assert(!html.includes("<!-- detail-head -->") && !html.includes("<!-- page-jsonld -->"));
+  assert(!/윤찬호 감독이 이끄는|만들었고요|윤찬호 감독의 영상 제작사/.test(html));
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, url);
   assert(html.includes(`rel="canonical" href="${url}"`));
   assert(html.includes(`property="og:url" content="${url}"`));
@@ -43,6 +61,27 @@ for (const [path, date] of Object.entries(dates)) {
   const videos = graph.filter(x => x["@type"] === "VideoObject");
   const faq = graph.find(x => x["@type"] === "FAQPage")?.mainEntity ?? [];
   const text = html.split("<body>")[1].replace(/<[^>]*>/g, "").replaceAll("&amp;", "&");
+  if (path === "/") {
+    const items = graph.find(x => x["@type"] === "ItemList").itemListElement;
+    assert.equal(items.length, 9);
+    for (const {item} of items) {
+      assert(text.includes(item.name), item.name);
+      checkLink(item.url, url);
+      checkLink(item.image, url);
+    }
+  }
+  const detail = details.find(d => d.path === path);
+  if (detail) {
+    assert(text.includes(detail.description));
+    assert.equal(title, detail.title);
+    if (detail.film) {
+      assert(html.includes("https://www.youtube-nocookie.com/embed/" + detail.film.youtube + "?rel=0"));
+      assert(html.includes('href="https://www.youtube.com/watch?v=' + detail.film.youtube + '"'));
+    } else {
+      assert.equal(videos.length, 1);
+      assert.equal(videos[0].url, url);
+    }
+  }
   for (const q of faq) assert(text.includes(q.name) && text.includes(q.acceptedAnswer.text), q.name);
   assert.equal((html.match(/<details\b/g) || []).length, faq.length);
   const decorations = html.match(/<video\b[^>]*aria-hidden="true"[^>]*>/g) || [];
@@ -69,6 +108,7 @@ for (const [path, date] of Object.entries(dates)) {
   sitemap.push("  <url>", `    <loc>${url}</loc>`, `    <lastmod>${date}</lastmod>`);
   const stills = new Set(Array.from(html.matchAll(/<img\b[^>]*?src="([^"]+)"/g), m => m[1])
     .filter(src => !src.includes("/client-")));
+  if (detail) stills.add(detail.poster);
   for (const src of stills) sitemap.push(`    <image:image><image:loc>${xml(origin + src)}</image:loc></image:image>`);
   for (const video of videos) {
     const id = video["@id"].split("#")[1];
@@ -76,6 +116,13 @@ for (const [path, date] of Object.entries(dates)) {
     assert(figure?.includes(`poster="${new URL(video.thumbnailUrl).pathname}"`), id);
     assert(figure.includes(`src="${new URL(video.contentUrl).pathname}"`), id);
     assert(text.includes(video.description), id);
+    if (video.url !== url) {
+      assert.equal(path, "/ai-video/");
+      assert(html.includes('href="' + new URL(video.url).pathname + '"'));
+      continue;
+    }
+    assert(!watchSet.has(video.contentUrl), "Duplicate sitemap video");
+    watchSet.add(video.contentUrl);
     sitemap.push(`    <video:video>
       <video:thumbnail_loc>${xml(video.thumbnailUrl)}</video:thumbnail_loc>
       <video:title>${xml(video.name)}</video:title>
@@ -87,6 +134,11 @@ for (const [path, date] of Object.entries(dates)) {
   }
   sitemap.push("  </url>");
   console.log(`${url} H1 1 · images ${stills.size} · videos ${videos.length} · FAQ ${faq.length}`);
+}
+assert.equal(watchSet.size, details.filter(d => d.video).length);
+assert(!read("dist/llms.txt").includes("감독이 이끄는"));
+for (const crawler of ["Googlebot", "Yeti", "OAI-SearchBot", "ChatGPT-User"]) {
+  assert(read("dist/robots.txt").includes("User-agent: " + crawler + "\nAllow: /"), crawler);
 }
 sitemap.push("</urlset>", "");
 const output = sitemap.join("\n");

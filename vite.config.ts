@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: "index.html",
+        detail: "project.html",
         inu: "work/inu/index.html",
         aiVideo: "ai-video/index.html",
       },

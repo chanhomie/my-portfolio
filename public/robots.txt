@@ -15,7 +15,7 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# AI 학습 (미래 모델의 브랜드 인지)
+# AI 모델 관련 크롤러
 User-agent: GPTBot
 Allow: /
 
@@ -41,7 +41,7 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# AI 실시간 열람 (사용자 질문 시 페이지 확인)
+# 사용자 요청에 따른 페이지 열람
 User-agent: ChatGPT-User
 Allow: /
 

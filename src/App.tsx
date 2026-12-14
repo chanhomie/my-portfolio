@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, X, Images, ArrowLeft, ArrowRight } from "lucide-react";
 import { episodes, inuPath } from "./episodes";
+import { films, studioLinks, youtubeLink } from "./films";
 import { Header, FooterSection, external } from "./Site";
 
 import bottomLazy16 from "./assets/bottom-lazy-16.webp";
@@ -78,7 +79,7 @@ const portrait = still("/media/films/salt.jpg","해 질 무렵 소금단지를 �
 const tent: Project = {
   title: "Tentseoul — Salt Save Us", kind: "텐트서울 · 브랜드 필름", tags: ["브랜드 필름"],
   cover: [salt], alternate: sunshine, gallery: [salt, portrait, sunshine],
-  url: "https://www.youtube.com/watch?v=Pa-B1nnyLiw",
+  url: films.tentseoul.path,
 };
 const inu: Project = {
   title: "아이누 브랜드 숏드라마", kind: "INU · 5부작", tags: ["숏드라마"],
@@ -89,24 +90,24 @@ const lazy: Project = {
   title: "Lazy Society", kind: "레이지 소사이어티 · 제품 광고", tags: ["브랜드 필름"],
   cover: [shots.razor], gallery: [shots.razor, shots.shave, shots.gel], alternate: shots.shave,
 };
-const projects: Project[] = [
+export const projects: Project[] = [
   inu, lazy,
   {
     title: "WWOC — Run Trip", kind: "양양 런트립 · 스포츠", tags: ["스포츠"],
     cover: [still("/media/films/run.jpg","양양 해변에서 달리기를 준비하는 지니 코치",396,167)],
     alternate: still("/media/films/sea.jpg","하늘에서 본 양양 해안선",400,167),
-    url: "https://www.youtube.com/watch?v=Tke62smZK34",
+    url: films.wwoc.path,
   },
   tent,
   {
     title: "반려동물과 나의 다른 시간", kind: "아이누 · 브랜드 필름", tags: ["브랜드 필름"],
-    cover: [shots.dog], url: "https://www.youtube.com/watch?v=IMszBZYmHzA",
+    cover: [shots.dog], url: films.inuBrand.path,
   },
   {
     title: "5FIVEX — Track Day", kind: "트랙데이 · 모터스포츠", tags: ["스포츠"],
     cover: [still("/media/films/race.jpg","트랙에서 코너를 도는 노란색 경주차",372,168)],
     alternate: still("/media/films/race2.jpg","연기를 일으키는 두 대의 경주차",404,168),
-    url: "https://www.youtube.com/watch?v=Hq6-Px96Lrg",
+    url: films.track.path,
   },
   {
     title: "공공기관 AI 캐릭터 시리즈", kind: "캐릭터 2종 · 20편 중 6편 공개", tags: ["공공기관","AI 영상"],
@@ -180,6 +181,7 @@ function Hero({ show }: { show: OpenGallery }) {
     },80);
     return () => window.clearInterval(clock);
   }, [selected, paused, inView, stillMode]);
+  const primaryUrl = feature.project === tent ? youtubeLink(films.tentseoul) : feature.project.url;
   const caption = <>
     <span className="credit">{feature.meta}</span>
     <span className="film-name">{feature.first} <em>{feature.last}</em></span>
@@ -213,8 +215,8 @@ function Hero({ show }: { show: OpenGallery }) {
       <Header home />
       <div className="feature-area wrap">
         <div className="title-area" key={selected}>
-          {feature.project.url
-            ? <a href={feature.project.url} {...(feature.project.url.startsWith("https:") ? external : {})}>{caption}</a>
+          {primaryUrl
+            ? <a href={primaryUrl} {...(primaryUrl.startsWith("https:") ? external : {})}>{caption}</a>
             : <button aria-haspopup="dialog" onClick={()=>show(feature.project)}>{caption}</button>}
         </div>
         <div className="selector" role="group" aria-label="대표작 선택">
@@ -310,7 +312,7 @@ function Work({ show }: { show: OpenGallery }) {
             <span className="type">{p.kind}</span>
             <span className="format">{p.url ? <ArrowUpRight/> : <Images/>}</span>
           </>;
-          return <article className="entry" key={p.title}>
+          return <article className="entry" id={"project-" + (projects.indexOf(p) + 1)} key={p.title}>
             {p.url ? <a className="open-project" href={p.url} {...(p.url.startsWith("https:") ? external : {})}>{body}</a>
               : <button className="open-project" aria-haspopup="dialog" onClick={()=>show(p)}>{body}</button>}
             {p.gallery && p.url && <button className="more-stills" aria-label={p.title+" 스틸컷 보기"}
@@ -327,13 +329,18 @@ function Studio() {
     <section className="studio" id="about">
       <div className="wrap">
         <div className="bio">
-          <h2 className="display">The <em>Studio</em></h2>
-          <div>
-            <p>930스튜디오는 윤찬호 감독이 이끄는 영상 제작사입니다.</p>
-            <p>텐트서울에서는 카메라를 한자리에 두고 소금단지 뒤로 사람과 풍경이 바뀌게 했습니다. 아이누에서는 강아지가 발을 핥는 소리로 공포물 한 편을 만들었고요.</p>
-            <p id="services">브랜드 필름, 숏드라마, 공공기관 홍보영상과 유튜브 시리즈를 기획하고 촬영하고 편집합니다.</p>
-            <a href="/ai-video/" className="more-link">AI 영상 제작 사례 <ArrowUpRight size={17}/></a>
+          <div className="studio-name">
+            <h2 className="display"><em>Studio</em></h2>
+            <p>930스튜디오</p>
+            <p>기획 · 연출 · 촬영 · 편집</p>
           </div>
+          <nav id="services" aria-label="제작 분야별 대표작">
+            {studioLinks.map(({ service, name, path }) => (
+              <a href={path} key={service}>
+                <span>{service}</span><span>{name}</span><ArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
         </div>
         <div className="clients" id="clients">
           <h3>Selected Clients</h3>

@@ -1,3 +1,5 @@
+import { watchPath } from "./projectContent";
+import { ArrowUpRight } from "lucide-react";
 import { Header, FooterSection, WorkLink } from "./Site";
 import { aiFaq, aiLead, aiProcess, personalWork, publicSeries, type AiVideo } from "./aiVideoContent";
 
@@ -14,6 +16,7 @@ function VideoPlayer({ video }: { video: AiVideo }) {
       <figcaption id={video.id + "-caption"}>
         <strong>{video.title}</strong>
         <p className="dim">{video.description}</p>
+        <a className="watch-link" href={watchPath(video)} aria-label={video.title + " 개별 영상 보기"}>개별 영상 보기 <ArrowUpRight size={16} /></a>
       </figcaption>
     </figure>
   );

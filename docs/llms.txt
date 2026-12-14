@@ -1,11 +1,13 @@
 # 930스튜디오 (930studio)
 
-> 윤찬호 감독이 이끄는 영상 제작사입니다. 브랜드 필름, 지자체 및 공공기관 홍보영상, 유튜브 채널 운영도 맡습니다. 제작 문의는 info@930studio.co.kr로 받습니다.
+> 930스튜디오는 브랜드 필름, 숏드라마, 스포츠 영상과 공공기관 홍보영상을 기획·연출·촬영·편집하는 영상 제작사입니다. 제작 문의는 info@930studio.co.kr로 받습니다.
 
 ## 브랜드 필름과 스포츠
 
-- 텐트서울 Salt Save Us, 레이지 소사이어티, 아이누 브랜드 필름
-- WWOC 양양 런트립, 5FIVEX 트랙데이
+- [텐트서울 브랜드 필름 Salt Save Us](https://930studio.co.kr/work/tentseoul/)
+- [아이누 브랜드 필름 반려동물과 나의 다른 시간](https://930studio.co.kr/work/inu-brand-film/)
+- [WWOC 양양 런트립](https://930studio.co.kr/work/wwoc/)
+- [5FIVEX 트랙데이](https://930studio.co.kr/work/5fivex/)
 
 ## 아이누 브랜드 숏드라마
 
@@ -25,8 +27,8 @@ KOBACO, 경기도교육청평생학습관, 화성특례시, 시흥시, 시흥산
 
 ## 대표 작업
 
-- [지역 명소 여행](https://930studio.co.kr/ai-video/#g-shortform-ep01)과 [동네 일상](https://930studio.co.kr/ai-video/#g-daily-ep02)은 공공기관 프로젝트입니다. 공개한 6편은 총 20편 중 일부입니다.
-- [BEREX 모션베드 광고](https://930studio.co.kr/ai-video/#coway-berex-spec)는 별도의 개인 작업입니다.
+- [지역 명소 여행](https://930studio.co.kr/ai-video/g-shortform-ep01/)과 [동네 일상](https://930studio.co.kr/ai-video/g-daily-ep02/)은 공공기관 프로젝트입니다. 공개한 6편은 총 20편 중 일부입니다.
+- [BEREX 모션베드 광고](https://930studio.co.kr/ai-video/coway-berex-spec/)는 별도의 개인 작업입니다.
 - [제작 문의와 견적 준비사항](https://930studio.co.kr/ai-video/#faq): 용도, 게시 채널, 편수, 길이, 희망 납품일을 알려주세요.
 
 ## 핵심 페이지

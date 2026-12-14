@@ -1,4 +1,5 @@
 // AI 영상 페이지의 구조화 데이터(JSON-LD). 화면과 같은 문구(aiVideoContent.ts)에서 만든다.
+import { watchPath } from "./projectContent";
 import {
   aiFaq,
   aiLead,
@@ -12,10 +13,13 @@ const site = "https://930studio.co.kr";
 const pageUrl = `${site}/ai-video/`;
 const orgId = `${site}/#organization`;
 
-function videoObject(video: AiVideo) {
+export function videoObject(video: AiVideo) {
+  const watchUrl = site + watchPath(video);
   return {
     "@type": "VideoObject",
-    "@id": `${pageUrl}#${video.id}`,
+    "@id": watchUrl + "#" + video.id,
+    url: watchUrl,
+    mainEntityOfPage: { "@id": watchUrl + "#webpage" },
     name: video.id.startsWith("g-") ? `공공기관 AI 캐릭터 숏폼 · ${video.title}` : video.title,
     isPartOf: { "@id": `${pageUrl}#webpage` },
     description: video.description,
@@ -73,7 +77,7 @@ export function aiVideoJsonLd() {
         hasPart: { "@id": `${pageUrl}#faq` },
         about: { "@id": `${pageUrl}#service` },
         primaryImageOfPage: { "@type": "ImageObject", url: `${site}/og-ai-video.jpg`, width: 1200, height: 630 },
-        video: videos.map((video) => ({ "@id": `${pageUrl}#${video.id}` })),
+        video: videos.map(video => ({ "@id": videoObject(video)["@id"] })),
       },
       {
         "@type": "Service",

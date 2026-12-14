@@ -35,6 +35,31 @@
   <url>
     <loc>https://930studio.co.kr/ai-video/</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/work/tentseoul/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/films/gathering.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/work/wwoc/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/films/run.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/work/5fivex/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/films/race.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/work/inu-brand-film/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/assets/thumbnail-5-MS-EerGq.jpeg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/g-shortform-ep01/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep01.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-shortform-ep01.jpg</video:thumbnail_loc>
       <video:title>공공기관 AI 캐릭터 숏폼 · EP.01 수영장·스쿠버·등대</video:title>
@@ -43,6 +68,11 @@
       <video:duration>62</video:duration>
       <video:publication_date>2026-12-14</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/g-shortform-ep04/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep04.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-shortform-ep04.jpg</video:thumbnail_loc>
       <video:title>공공기관 AI 캐릭터 숏폼 · EP.04 유럽풍 마을 여행</video:title>
@@ -51,6 +81,11 @@
       <video:duration>73</video:duration>
       <video:publication_date>2026-12-14</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/g-shortform-ep06/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-shortform-ep06.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-shortform-ep06.jpg</video:thumbnail_loc>
       <video:title>공공기관 AI 캐릭터 숏폼 · EP.06 레일바이크·짚라인·야시장</video:title>
@@ -59,6 +94,11 @@
       <video:duration>68</video:duration>
       <video:publication_date>2026-12-14</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/g-daily-ep02/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-daily-ep02.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-daily-ep02.jpg</video:thumbnail_loc>
       <video:title>공공기관 AI 캐릭터 숏폼 · EP.02 퇴근 후 회식</video:title>
@@ -67,6 +107,11 @@
       <video:duration>41</video:duration>
       <video:publication_date>2026-12-14</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/g-daily-ep08/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-daily-ep08.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-daily-ep08.jpg</video:thumbnail_loc>
       <video:title>공공기관 AI 캐릭터 숏폼 · EP.08 킥보드 타는 날</video:title>
@@ -75,6 +120,11 @@
       <video:duration>52</video:duration>
       <video:publication_date>2026-12-14</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/g-daily-ep10/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/g-daily-ep10.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://930studio.co.kr/media/ai/g-daily-ep10.jpg</video:thumbnail_loc>
       <video:title>공공기관 AI 캐릭터 숏폼 · EP.10 강변 야간 러닝</video:title>
@@ -83,6 +133,11 @@
       <video:duration>52</video:duration>
       <video:publication_date>2026-12-14</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://930studio.co.kr/ai-video/coway-berex-spec/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://930studio.co.kr/media/ai/coway-berex-spec.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://930studio.co.kr/media/ai/coway-berex-spec.jpg</video:thumbnail_loc>
       <video:title>Coway BEREX 스마트 모션베드 AI 광고 (개인 작업)</video:title>
