@@ -7,8 +7,8 @@ import assert from "node:assert/strict";
 const base = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => readFileSync(resolve(base, file), "utf8");
 const origin = "https://" + read("dist/CNAME").trim();
-const dates = { "/work/inu/": "2026-12-14", "/": "2026-12-14", "/ai-video/": "2026-12-14" };
-const { details } = await import(pathToFileURL(resolve(base, "dist-ssr/entry-server.js")).href);
+const dates = { "/work/inu/": "2026-12-19", "/": "2026-12-19", "/ai-video/": "2026-12-19" };
+const { details, servicePages } = await import(pathToFileURL(resolve(base, "dist-ssr/entry-server.js")).href);
 const titles = new Set();
 const descriptions = new Set();
 const media = new Set();
@@ -16,8 +16,17 @@ const watchSet = new Set();
 const collections = read("dist/index.html") + read("dist/ai-video/index.html");
 for (const detail of details) {
   assert(!(detail.path in dates));
-  dates[detail.path] = "2026-12-14";
+  dates[detail.path] = "2026-12-19";
   assert(collections.includes('href="' + detail.path + '"'), "No internal link to " + detail.path);
+}
+assert.deepEqual(servicePages.map(s=>s.service), ["콘텐츠 제작","숏드라마 제작","광고 제작"]);
+for (const s of servicePages) {
+  assert(!(s.path in dates));
+  dates[s.path] = "2026-12-19";
+  assert(read("dist/index.html").split("<body>")[1].includes('href="' + s.path + '"'), s.path);
+  const inbound = ["/work/inu/", "/ai-video/", ...details.map(d => d.path)]
+    .some(p => read("dist" + p + "index.html").includes('href="' + s.path + '"'));
+  assert(inbound, "Missing case link " + s.path);
 }
 const xml = str => str.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const seconds = iso => {
@@ -75,6 +84,22 @@ for (const [path, date] of Object.entries(dates)) {
       checkLink(item.url, url);
       checkLink(item.image, url);
     }
+  }
+  const service = servicePages.find(s => s.path === path);
+  if (service) {
+    assert.equal(title, service.title);
+    assert.equal(desc, service.description);
+    assert(html.includes("<h1>" + service.service + "</h1>"));
+    const data = graph.find(item => item["@type"] === "Service");
+    assert.equal(data.url, url);
+    assert.equal(data.name, service.service);
+    assert.equal(data.provider["@id"], origin + "/#organization");
+    assert(text.includes(data.description));
+    for (const note of [...service.notes, ...service.questions]) {
+      assert(note.every(part => text.includes(part)), path);
+    }
+    for (const ex of service.examples) assert(html.includes('href="' + ex.url + '"'));
+    assert(html.includes('href="mailto:info@930studio.co.kr?subject='));
   }
   const detail = details.find(d => d.path === path);
   if (detail) {

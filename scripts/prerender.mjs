@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const { render, aiVideoJsonLd, homeJsonLd, inuJsonLd, details, detailJsonLd } = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")).href);
+const { render, aiVideoJsonLd, homeJsonLd, inuJsonLd, details, detailJsonLd, servicePages, serviceJsonLd } = await import(pathToFileURL(resolve(root, "dist-ssr/entry-server.js")).href);
 
 const detailTemplate = resolve(root,"dist/project.html");
 const detailHtml = readFileSync(detailTemplate, "utf8");
@@ -19,7 +19,7 @@ function head(record) {
   return `<title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${url}" />
-    <meta property="og:type" content="${record.film?.stills ? "website" : "video.other"}" />
+    <meta property="og:type" content="${record.service || record.film?.stills ? "website" : "video.other"}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
@@ -52,6 +52,11 @@ const pages = [
     mustInclude: ["AI 영상 제작", "Kling", "G 공공기관", "Coway 공식 의뢰가 아닌 개인 작업입니다.", "FAQ"],
     jsonLd: aiVideoJsonLd,
   },
+  ...servicePages.map(service => ({
+    page: service.path, file: "dist" + service.path + "index.html",
+    mustInclude: [service.service, service.lead, service.guide, service.featured.label],
+    jsonLd: () => serviceJsonLd(service), detail: service,
+  })),
   ...details.map(detail => ({
     page: detail.path, file: "dist" + detail.path + "index.html",
     mustInclude: [detail.description, detail.video?.src ?? detail.film.youtube ?? detail.film.poster, "930스튜디오"],

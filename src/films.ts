@@ -1,4 +1,4 @@
-import { inuPath } from "./episodes";
+import { serviceLinks } from "./serviceLinks";
 import inuImage from "./assets/thumbnail-5.jpeg";
 
 import model from "./assets/bottom-lazy-35.webp";
@@ -45,8 +45,7 @@ export const films = {
 export type Film = typeof films[keyof typeof films];
 export const youtubeLink = (film: Extract<Film, {youtube: string}>) => "https://www.youtube.com/watch?v=" + film.youtube;
 export const studioLinks = [
-  { service: "브랜드 필름", name: "텐트서울", path: films.tentseoul.path },
-  { service: "브랜드 숏드라마", name: "아이누 5부작", path: inuPath },
+  ...serviceLinks,
   { service: "스포츠 영상", name: "5FIVEX 트랙데이", path: films.track.path },
-  { service: "공공기관 홍보영상", name: "AI 캐릭터 시리즈 20편", path: "/ai-video/#works" },
+  { service: "AI 애니메이션 제작", name: "공공기관 홍보영상 20편", path: "/ai-video/" },
 ];

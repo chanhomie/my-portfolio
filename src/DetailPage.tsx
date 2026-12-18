@@ -1,5 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Header, FooterSection, external, WorkLink } from "./Site";
+import { ServiceLinks, Header, FooterSection, external, WorkLink } from "./Site";
+import { servicePages } from "./serviceContent";
+import ServicePage from "./ServicePage";
 import { inuPath } from "./episodes";
 import { films, youtubeLink, type Film } from "./films";
 import { publicSeries, personalWork, type AiVideo } from "./aiVideoContent";
@@ -28,6 +30,7 @@ function FilmView({film}: {film: Film}) {
         <div><span>Production</span><strong>930스튜디오</strong></div>
         <p>{film.description}</p>
       </div>
+      <ServiceLinks topic={film === films.track ? "content" : "ad"} />
       <div className="case-actions">
         <WorkLink/><a href={next.path}>{next.name} <ArrowRight size={18}/></a>
       </div>
@@ -65,12 +68,15 @@ function AiWatch({video}: {video: AiVideo}) {
           </dl>
         </div>
       </section>
+      <ServiceLinks topic={group ? "content" : "ad"} />
       <div className="case-actions"><WorkLink/><a href={watchPath(next)}>{next.title} <ArrowRight size={18}/></a></div>
     </>
   );
 }
 
 export default function DetailPage({ path }: {path:string}) {
+  const service = servicePages.find(s => s.path === path);
+  if (service) return <ServicePage page={service}/>;
   const detail = details.find(d => d.path === path);
   if (!detail) throw new Error("Unknown project " + path);
   return (

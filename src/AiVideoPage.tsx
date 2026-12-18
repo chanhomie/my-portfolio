@@ -1,6 +1,6 @@
 import { watchPath } from "./projectContent";
 import { ArrowUpRight } from "lucide-react";
-import { Header, FooterSection, WorkLink } from "./Site";
+import { ServiceLinks, Header, FooterSection, WorkLink } from "./Site";
 import { aiFaq, aiLead, aiProcess, personalWork, publicSeries, type AiVideo } from "./aiVideoContent";
 
 function VideoPlayer({ video }: { video: AiVideo }) {
@@ -42,12 +42,12 @@ export default function AiVideoPage() {
           <div className="feature">
             <div>
               <p className="eyebrow">{publicSeries.label}</p>
-              <h2>AI 캐릭터 숏폼 시리즈 20편</h2>
+              <h2>AI 애니메이션 제작 · 캐릭터 숏폼 20편</h2>
             </div>
             <p className="dim">{publicSeries.summary}</p>
           </div>
-          {publicSeries.groups.map(group =>
-            <section className="ai-group" key={group.label}>
+          {publicSeries.groups.map((group,i) =>
+            <section className="ai-group" id={i === 0 ? "travel" : "daily"} key={group.label}>
               <h3>{group.title}</h3>
               <p className="dim">{group.description}</p>
               <div>{group.videos.map(video => <VideoPlayer video={video} key={video.id} />)}</div>
@@ -74,6 +74,7 @@ export default function AiVideoPage() {
           <h2 className="display">FAQ</h2>
           <div>{aiFaq.map(([q,a]) => <details key={q}><summary>{q}</summary><p className="dim">{a}</p></details>)}</div>
         </section>
+        <ServiceLinks topic="content" />
         <div className="case-actions"><WorkLink /><a href="/#services">제작 분야 보기</a></div>
       </main>
       <FooterSection />

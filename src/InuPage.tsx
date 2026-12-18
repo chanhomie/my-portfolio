@@ -1,5 +1,5 @@
 import { ArrowUpRight, Play } from "lucide-react";
-import { Header, FooterSection, WorkLink, external } from "./Site";
+import { ServiceLinks, Header, FooterSection, WorkLink, external } from "./Site";
 import { inuSummary, episodes } from "./episodes";
 
 export default function InuPage() {
@@ -35,6 +35,7 @@ export default function InuPage() {
             </a>
           ))}
         </section>
+        <ServiceLinks topic="drama" />
         <div className="case-actions">
           <WorkLink />
           <a href="https://www.youtube.com/@inu_official" {...external}>아이누 공식 채널 <ArrowUpRight size={17} /></a>

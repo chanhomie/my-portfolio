@@ -1,4 +1,5 @@
 import { ArrowUpRight, ArrowUp, ArrowLeft, Copy, Check } from "lucide-react";
+import { serviceLinks, services, type ServiceKey } from "./serviceLinks";
 import { useState } from "react";
 
 export const email = "info@930studio.co.kr";
@@ -31,6 +32,16 @@ export function Header({ home = false }: { home?: boolean }) {
       <a className="contact-link" href="#contact" aria-label="Contact 제작 문의">Contact <ArrowUpRight size={17} /></a>
     </header>
   );
+}
+
+export function ServiceLinks({ topic }: { topic?: ServiceKey }) {
+  const links = topic ? [services[topic]] : serviceLinks;
+  return <nav aria-label="제작 안내" className="production-links">
+    {links.map(s => <a href={s.path} key={s.path}>
+      {s.service}{topic && " 과정과 견적 기준"}<ArrowUpRight size={15} aria-hidden="true"/>
+    </a>)}
+    {!topic && <a href="/ai-video/">AI 애니메이션<ArrowUpRight size={15} aria-hidden="true"/></a>}
+  </nav>;
 }
 
 export function WorkLink() {

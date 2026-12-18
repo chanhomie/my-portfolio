@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, X, Images, ArrowLeft, ArrowRight } from "lucide-react";
 import { episodes, inuPath } from "./episodes";
 import { films, studioLinks, youtubeLink, lazyStills } from "./films";
-import { Header, FooterSection, external } from "./Site";
+import { ServiceLinks, Header, FooterSection, external } from "./Site";
 
 import bottomUrhey from "./assets/bottom-urhey.webp";
 import clientGyeonggiLogo from "./assets/client-gyeonggi-lifelong-learning-center-logo.png";
@@ -196,7 +196,7 @@ function Hero({ show }: { show: OpenGallery }) {
         if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) pick(selected + (dx<0 ? 1 : -1));
         touch.current = undefined;
       }}>
-      <h1 className="sr-only">930스튜디오 — 브랜드 필름과 숏드라마를 만드는 영상 제작사</h1>
+      <h1 className="sr-only">930스튜디오 — 브랜드 콘텐츠·숏드라마·광고 영상 제작사</h1>
       <div key={selected} className={"screen shot-" + selected}>
         {feature.video && !stillMode
           ? <video ref={video} aria-hidden="true" playsInline muted poster={feature.poster} src={feature.video} preload="none"
@@ -292,6 +292,7 @@ function Work({ show }: { show: OpenGallery }) {
           </span>
         </div>
       </div>
+      <ServiceLinks />
       <p className="sr-only" role="status">작업 {results.length}개</p>
       <div className={list ? "index-list" : "index-grid" + (filter === "전체" ? " arranged":"")}>
         {results.map((p,i) => {

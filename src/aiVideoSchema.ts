@@ -82,8 +82,8 @@ export function aiVideoJsonLd() {
       {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
-        name: "AI 영상 제작",
-        serviceType: "AI 영상 제작",
+        name: "AI 애니메이션 제작",
+        serviceType: ["AI 애니메이션 제작", "AI 영상 제작"],
         description: aiLead,
         url: pageUrl,
         provider: { "@id": orgId },
