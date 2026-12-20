@@ -1,6 +1,8 @@
 import { ArrowUpRight, ArrowUp, ArrowLeft, Copy, Check } from "lucide-react";
 import { serviceLinks, services, type ServiceKey } from "./serviceLinks";
 import { useState } from "react";
+import AnalyticsChoice from "./AnalyticsChoice";
+import { track } from "./analytics";
 
 export const email = "info@930studio.co.kr";
 export const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -53,6 +55,7 @@ export function FooterSection() {
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
+      track("email_copy");
       setStatus("이메일 주소를 복사했어요");
     } catch {
       setStatus("이메일 주소를 길게 누르거나 선택해 복사해주세요");
@@ -72,6 +75,7 @@ export function FooterSection() {
       <div className="colophon">
         <Wordmark />
         <span>930스튜디오 · 경기 수원시 · 사업자등록번호 265-21-02406</span>
+        <AnalyticsChoice />
         <a href={youtube} {...external}>YouTube <ArrowUpRight size={16} /></a>
         <a href="#top" className="circle" aria-label="맨 위로"><ArrowUp size={18} /></a>
       </div>

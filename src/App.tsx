@@ -1,3 +1,4 @@
+import { track } from "./analytics";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, X, Images, ArrowLeft, ArrowRight } from "lucide-react";
 import { episodes, inuPath } from "./episodes";
@@ -225,7 +226,7 @@ function Hero({ show }: { show: OpenGallery }) {
           <div className="paging">
             <span>0{selected+1} &nbsp;/&nbsp; 0{features.length}</span>
             <button onClick={()=>pick(selected-1)} aria-label="이전 작품"><ArrowLeft /></button>
-            <button onClick={()=>pause(!paused)} aria-label={paused ? "대표작 재생":"대표작 일시 정지"}>
+            <button onClick={()=>{ if (paused && feature.video) track("hero_resume", { video_title: feature.project.title }); pause(!paused); }} aria-label={paused ? "대표작 재생":"대표작 일시 정지"}>
               {paused ? <Play size={14} fill="currentColor"/> : <Pause size={14} fill="currentColor"/>}
             </button>
             <button onClick={()=>pick(selected+1)} aria-label="다음 작품"><ArrowRight /></button>

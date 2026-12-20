@@ -22,7 +22,7 @@ function FilmView({film}: {film: Film}) {
           {film.stills.map(shot => <img key={shot.src} {...shot} />)}
         </div>
       ) : <div className="cinema-player">
-        <iframe src={"https://www.youtube-nocookie.com/embed/" + film.youtube + "?rel=0"}
+        <iframe src={"https://www.youtube-nocookie.com/embed/" + film.youtube + "?rel=0&enablejsapi=1&origin=https%3A%2F%2F930studio.co.kr"}
           title={film.title} allow="encrypted-media; picture-in-picture; fullscreen"
           referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
       </div>}

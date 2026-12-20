@@ -394,3 +394,20 @@ body:has(.gallery[open]) { overflow: hidden }
  .work .production-links {display:grid; grid-template-columns:1fr 1fr; column-gap:20px}
  .work .production-links a {justify-content:space-between; border-bottom:1px solid var(--line)}
 }
+
+/* Optional visit measurement */
+.analytics-settings {font-size:14px; min-height:42px; white-space:nowrap; text-decoration:underline; text-underline-offset:4px}
+.colophon .analytics-choice a {display:inline; min-height:0}
+.analytics-choice {position:fixed; z-index:20; left:var(--gutter); bottom:max(16px, env(safe-area-inset-bottom)); display:flex; align-items:center; gap:20px; padding:16px 18px; width:min(565px, 100% - 2 * var(--gutter)); max-height:65vh; max-height:65svh; overflow:auto; font:400 14px/1.5 "Apple SD Gothic Neo",Arial,sans-serif; letter-spacing:-.025em; color:var(--ink); background:var(--paper); border:1px solid #16161547; border-radius:6px; box-shadow:0 4px 25px #0002}
+.analytics-choice summary,.analytics-choice a {font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.analytics-choice details,.analytics-choice details p {margin-top:7px}
+.analytics-choice summary {list-style:none}
+.analytics-actions {display:flex; gap:8px}
+.analytics-actions button {display:block; font-weight:600; min-height:42px; min-width:62px; border:1px solid var(--ink); border-radius:3px}
+.analytics-actions button:hover {color:var(--paper); background:var(--ink)}
+@media (max-width:660px),(max-height:450px) {
+  .analytics-choice {display:block; padding:12px 15px; font-size:13px; bottom:max(10px, env(safe-area-inset-bottom))}
+  .analytics-actions {margin-top:10px}
+  .analytics-actions button {flex:1}
+}
+@media (max-width:420px){.colophon {gap:10px}.analytics-settings {font-size:12px}}
